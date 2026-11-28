@@ -3,317 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos - Felipe Oliboni</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><text y=%22.9em%22 font-size=%2280%22 fill=%22%2300ffff%22 font-family=%22monospace%22 font-weight=%22bold%22>>_</text></svg>">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #000;
-            color: #00ffff;
-            font-family: 'Press Start 2P', cursive;
-            image-rendering: pixelated;
-            margin: 0;
-            overflow-x: hidden;
-        }
-
-        #circuit-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.8;
-        }
-
-        .pixel-button {
-            position: relative;
-            display: inline-block;
-            padding: 12px 20px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 4px solid #00ffff;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: #00ffff;
-            font-size: 10px;
-            z-index: 20;
-        }
-
-        .pixel-button:hover {
-            background: #00ffff;
-            color: #000;
-            box-shadow: 6px 6px 0px #ffffff;
-            transform: translate(-3px, -3px);
-        }
-
-        .pixel-button:active {
-            transform: translate(0px, 0px);
-            box-shadow: none;
-        }
-
-        .back-link {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 10px;
-            color: #ff00ff;
-            text-decoration: none;
-            border-bottom: 2px solid #ff00ff;
-            z-index: 30;
-        }
-
-        .back-link:hover {
-            color: #fff;
-            border-color: #fff;
-        }
-
-        .scanline {
-            width: 100%;
-            height: 100%;
-            z-index: 50;
-            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
-            background-size: 100% 4px;
-            position: fixed;
-            pointer-events: none;
-        }
-
-        .flicker {
-            animation: flicker 0.15s infinite;
-        }
-
-        @keyframes flicker {
-            0% { opacity: 0.98; }
-            50% { opacity: 1; }
-            100% { opacity: 0.99; }
-        }
-
-        .project-card {
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #00ffff;
-            padding: 24px;
-            margin: 20px 0;
-            width: 100%;
-            max-width: 680px;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover {
-            border-color: #ff00ff;
-            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
-        }
-
-        main {
-            position: relative;
-            z-index: 20;
-        }
-
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        li::before {
-            content: "> ";
-            color: #ff00ff;
-        }
-    </style>
+    <title>Projetos — Felipe Oliboni</title>
+    <meta name="description" content="Projetos pessoais de Felipe Oliboni: Planisfero (jogo web de geografia) e Laboratório On-Premise com Proxmox VE.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projetos — Felipe Oliboni">
+    <meta property="og:description" content="Planisfero, laboratório on-premise com Proxmox VE e outros projetos pessoais.">
+    <meta property="og:image" content="https://foliboni.dev/og-image.png">
+    <meta property="og:url" content="https://foliboni.dev/projects.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projetos — Felipe Oliboni">
+    <meta name="twitter:description" content="Planisfero, laboratório on-premise com Proxmox VE e outros projetos pessoais.">
+    <meta name="twitter:image" content="https://foliboni.dev/og-image.png">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23161614%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23f4f1ea%22 font-family=%22Georgia,serif%22>F.</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="app.js?v=2"></script>
     <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
-<body class="flex flex-col items-center justify-start min-h-screen flicker py-20 px-4">
-    <canvas id="circuit-bg"></canvas>
-    <div class="scanline"></div>
+<body data-page="projects">
+    <div class="wrap">
+        <header class="topbar">
+            <a href="index.html" class="site-id">foliboni.dev</a>
 
-    <!-- Link de Contacto e Switcher de Idioma -->
-    <div class="fixed top-[20px] right-[20px] flex flex-col items-end gap-2 z-30">
-        <div class="relative inline-block text-right">
-            <button onclick="toggleContactMenu(event)" class="text-[10px] text-[#ff00ff] tracking-tighter uppercase decoration-none bg-transparent cursor-pointer border-0 p-0 flex items-center gap-1.5 ml-auto" style="border-bottom: 2px solid #ff00ff;" data-i18n="contact">
-                Contact_Me <span id="contact-arrow" class="text-[8px] inline-block transition-transform duration-200">▼</span>
-            </button>
-            <div id="contact-dropdown" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out absolute right-0 mt-2 w-56 z-40 text-left shadow-[4px_4px_0px_#ff00ff]">
-                <div class="border-2 border-[#ff00ff] p-3 flex flex-col gap-2 bg-black/95">
-                    <a href="mailto:foliboni@gmail.com" target="_blank" class="text-[10px] text-[#00ffff] hover:text-white flex items-center gap-2 py-1.5 px-2 hover:bg-[#ff00ff]/20 transition-colors uppercase border-b border-[#ff00ff]/30">
-                        <span class="text-[#ff00ff]">></span> Email
-                    </a>
-                    <a href="https://wa.me/5554999777842" target="_blank" class="text-[10px] text-[#25D366] hover:text-white flex items-center gap-2 py-1.5 px-2 hover:bg-[#25D366]/20 transition-colors uppercase">
-                        <span class="text-[#25D366]">></span> WhatsApp
-                    </a>
-                </div>
+            <div class="topbar-right">
+                <nav class="lang-nav" aria-label="Language">
+                    <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
+                </nav>
+                <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Escuro</button>
             </div>
+        </header>
+
+        <div class="cv-actions">
+            <a href="index.html" class="text-link">← <span data-i18n="back">Voltar</span></a>
         </div>
-        <div class="flex gap-3 text-[10px] tracking-tighter">
-            <button onclick="setLanguage('pt')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-pt">PT</button>
-            <button onclick="setLanguage('en')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-en">EN</button>
-            <button onclick="setLanguage('it')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-it">IT</button>
-        </div>
+
+        <main>
+            <section class="projects-header">
+                <h1 data-i18n="projects_heading">Projetos</h1>
+                <p class="projects-sub" data-i18n="projects_sub">
+                    Aplicações web e ambiente de infraestrutura pessoal mantidos fora do expediente.
+                </p>
+            </section>
+
+            <section class="project-list" aria-label="Projects">
+                <article class="project-block">
+                    <div class="project-head">
+                        <h2 class="project-title" data-i18n="planisfero_title">Planisfero</h2>
+                        <span class="dir-num">01</span>
+                    </div>
+                    <p class="project-url">planisfero.foliboni.dev</p>
+                    <p class="project-desc" data-i18n="planisfero_desc">
+                        Jogo web de geografia criado do zero: aparece uma bandeira, uma capital ou o nome de um país e o desafio é encontrá-lo no mapa-múndi.
+                    </p>
+                    <ul class="entry-bullets">
+                        <li data-i18n="planisfero_b1">197 países soberanos + 38 territórios opcionais (235 no total).</li>
+                        <li data-i18n="planisfero_b2">3 modos de jogo: Bandeiras, Capitais e Países, com filtros por região.</li>
+                        <li data-i18n="planisfero_b3">Regras personalizáveis, revisão de erros e pins para microestados e ilhas.</li>
+                        <li data-i18n="planisfero_b4">Disponível em PT, EN, ES e IT, com detecção automática de idioma.</li>
+                        <li data-i18n="planisfero_b5">Mapa construído com d3-geo e dados Natural Earth.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <a href="https://planisfero.foliboni.dev" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
+                            Abrir ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-block">
+                    <div class="project-head">
+                        <h2 class="project-title" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</h2>
+                        <span class="dir-num">02</span>
+                    </div>
+                    <p class="project-url" data-i18n="homelab_meta">Infraestrutura local · Proxmox VE</p>
+                    <p class="project-desc" data-i18n="homelab_desc">
+                        Ambiente de virtualização com Proxmox VE para gerenciar múltiplas instâncias Linux e containers.
+                    </p>
+                    <ul class="entry-bullets">
+                        <li data-i18n="homelab_b1">Serviços em LXC e Docker, incluindo aplicações reais como WordPress.</li>
+                        <li data-i18n="homelab_b2">Proxy reverso com Nginx.</li>
+                        <li data-i18n="homelab_b3">Configuração de autenticação de bancos de dados.</li>
+                        <li data-i18n="homelab_b4">Políticas de backup para serviços críticos auto-hospedados.</li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+
+        <footer class="colophon">
+            <span>Felipe Oliboni · foliboni.dev</span>
+            <div class="colophon-links">
+                <a href="index.html" data-i18n="back">Voltar</a>
+                <a href="resume.html" data-i18n="resume">Currículo</a>
+                <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </footer>
     </div>
 
-    <a href="index.html" class="back-link tracking-tighter uppercase" data-i18n="back">
-        &lt; Voltar
-    </a>
-
-    <main class="text-center w-full max-w-4xl flex flex-col items-center">
-        <h1 class="text-2xl md:text-4xl mb-12 tracking-tighter uppercase" data-i18n="my_projects">
-            Meus Projetos
-        </h1>
-
-        <div class="project-card text-left">
-            <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
-                <h2 class="text-base md:text-xl text-[#ff00ff]"># Planisfero</h2>
-                <span class="text-[9px] text-white/70">planisfero.foliboni.dev</span>
-            </div>
-            <p class="text-[10px] md:text-xs leading-loose opacity-90 mb-5" data-i18n="planisfero_desc">
-                Quiz interativo de bandeiras diretamente em um mapa-múndi político.
-            </p>
-            <ul class="text-[9px] md:text-[10px] leading-loose opacity-80 mb-6 space-y-2">
-                <li data-i18n="planisfero_b1">Reconhecimento de bandeiras de países e territórios no mapa.</li>
-                <li data-i18n="planisfero_b2">Mapa político interativo construído com d3-geo e dados Natural Earth.</li>
-            </ul>
-            <div>
-                <a href="https://planisfero.foliboni.dev" target="_blank" rel="noopener noreferrer" class="pixel-button uppercase" data-i18n="open_project">
-                    Acessar &gt;
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <script src="i18n.js"></script>
-    <script>
-        function toggleContactMenu(event) {
-            if (event) event.stopPropagation();
-            const dropdown = document.getElementById('contact-dropdown');
-            const arrow = document.getElementById('contact-arrow');
-            if (dropdown) {
-                const isExpanded = dropdown.classList.contains('menu-expanded');
-                if (isExpanded) {
-                    dropdown.classList.remove('menu-expanded');
-                    dropdown.style.maxHeight = '0px';
-                    dropdown.style.opacity = '0';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
-                } else {
-                    dropdown.classList.add('menu-expanded');
-                    dropdown.style.maxHeight = '150px';
-                    dropdown.style.opacity = '1';
-                    if (arrow) arrow.style.transform = 'rotate(180deg)';
-                }
-            }
-        }
-
-        document.addEventListener('click', (event) => {
-            const dropdown = document.getElementById('contact-dropdown');
-            const toggleBtn = document.querySelector('[data-i18n="contact"]');
-            const arrow = document.getElementById('contact-arrow');
-            if (dropdown && dropdown.classList.contains('menu-expanded') && !dropdown.contains(event.target) && (!toggleBtn || !toggleBtn.contains(event.target))) {
-                dropdown.classList.remove('menu-expanded');
-                dropdown.style.maxHeight = '0px';
-                dropdown.style.opacity = '0';
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
-            }
-        });
-    </script>
-
-    <script>
-        const canvas = document.getElementById('circuit-bg');
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        const cellSize = 20;
-        const circuits = [];
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Circuit {
-            constructor() {
-                this.reset();
-            }
-
-            reset() {
-                this.x = Math.floor(Math.random() * (width / cellSize)) * cellSize;
-                this.y = Math.floor(Math.random() * (height / cellSize)) * cellSize;
-                this.path = [];
-                this.len = Math.floor(Math.random() * 10) + 5;
-                this.history = [];
-                this.age = 0;
-                this.maxAge = 100 + Math.random() * 100;
-                this.color = Math.random() > 0.5 ? '#00ffff' : '#008888';
-
-                let cx = this.x;
-                let cy = this.y;
-
-                for(let i=0; i<this.len; i++) {
-                    this.path.push({x: cx, y: cy});
-                    const dir = Math.floor(Math.random() * 4);
-                    if(dir === 0) cx += cellSize;
-                    else if(dir === 1) cx -= cellSize;
-                    else if(dir === 2) cy += cellSize;
-                    else cy -= cellSize;
-                }
-            }
-
-            draw() {
-                ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                for(let i=0; i<this.path.length - 1; i++) {
-                    ctx.moveTo(this.path[i].x, this.path[i].y);
-                    ctx.lineTo(this.path[i+1].x, this.path[i+1].y);
-                }
-                ctx.stroke();
-
-                const posIndex = Math.floor((this.age / this.maxAge) * (this.path.length - 1));
-                if(posIndex < this.path.length - 1) {
-                    const p1 = this.path[posIndex];
-                    const p2 = this.path[posIndex + 1];
-                    const progress = (this.age / this.maxAge * (this.path.length - 1)) % 1;
-
-                    const bx = p1.x + (p2.x - p1.x) * progress;
-                    const by = p1.y + (p2.y - p1.y) * progress;
-
-                    ctx.fillStyle = '#fff';
-                    ctx.fillRect(bx - 2, by - 2, 4, 4);
-                }
-            }
-
-            update() {
-                this.age++;
-                if(this.age > this.maxAge) {
-                    this.reset();
-                }
-            }
-        }
-
-        for(let i=0; i<20; i++) {
-            circuits.push(new Circuit());
-        }
-
-        function animate() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.strokeStyle = '#111';
-            ctx.lineWidth = 1;
-            for(let x=0; x<width; x+=cellSize) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-            }
-            for(let y=0; y<height; y+=cellSize) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-            }
-
-            circuits.forEach(c => {
-                c.update();
-                c.draw();
-            });
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-    </script>
+    <script src="i18n.js?v=2"></script>
 </body>
 </html>

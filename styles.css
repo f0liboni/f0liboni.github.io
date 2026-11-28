@@ -493,6 +493,129 @@ a.dir-row:hover .dir-arrow,
     margin-left: 8px;
 }
 
+/* Sub-roles within a single institution (e.g. UFSC) */
+.sub-roles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.sub-roles li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-left: 16px;
+    position: relative;
+}
+
+.sub-roles li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--ink-muted);
+}
+
+.sub-role-title {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Projects Page — Editorial Project Blocks
+   ========================================================================== */
+.projects-header {
+    padding: 28px 0 36px;
+    border-bottom: 2px solid var(--rule-strong);
+}
+
+.projects-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+}
+
+.projects-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 58ch;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-block {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.project-block:last-of-type {
+    border-bottom: 0;
+}
+
+.project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 8px;
+}
+
+.project-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.5vw, 2.05rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+.project-url {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+}
+
+.project-desc {
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.72;
+    max-width: 62ch;
+    margin-bottom: 18px;
+}
+
+.project-footer {
+    margin-top: 22px;
+}
+
+.project-open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.project-open-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
 /* ==========================================================================
    Footer & Toast
    ========================================================================== */
