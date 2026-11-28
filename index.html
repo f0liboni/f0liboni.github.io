@@ -3,314 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felipe Oliboni — DevOps · SRE · Cloud</title>
-    <meta name="description" content="Felipe Oliboni — DevOps, SRE & Infrastructure Analyst. Cloud, Linux, Kubernetes, CI/CD.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2306080c%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2254%22 fill=%22%2334d399%22 font-family=%22monospace%22 font-weight=%22bold%22>&gt;_</text></svg>">
+    <title>Felipe Oliboni</title>
+    <meta name="description" content="Felipe Oliboni — DevOps, SRE & Infrastructure Analyst.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23161614%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23f4f1ea%22 font-family=%22Georgia,serif%22>F.</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
     <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
 <body data-page="home">
-    <canvas id="topology-bg" aria-hidden="true"></canvas>
-    <div class="ambient-aura" aria-hidden="true"></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="index.html" class="site-id">foliboni.dev</a>
 
-    <!-- Floating Glass Navigation -->
-    <header class="navbar-wrap">
-        <nav class="navbar" aria-label="Main navigation">
-            <div style="display:flex;align-items:center;gap:12px;">
-                <a href="index.html" class="brand-link">
-                    <span class="brand-prompt">&gt;_</span>
-                    <span>foliboni.dev</span>
-                </a>
-                <span class="status-pill">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span data-i18n="status_online">SYS: OPERACIONAL</span>
-                </span>
-            </div>
-
-            <div class="nav-controls">
-                <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <div class="topbar-right">
+                <nav class="lang-nav" aria-label="Language">
                     <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                    <span class="lang-sep">/</span>
                     <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                    <span class="lang-sep">/</span>
                     <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
-                </div>
-
-                <div class="contact-menu" id="contact-menu">
-                    <button type="button" id="contact-trigger" class="contact-trigger" onclick="toggleContactMenu(event)" aria-expanded="false" aria-haspopup="true">
-                        <span data-i18n="contact">Contato</span>
-                        <svg class="contact-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-
-                    <div class="contact-dropdown" role="menu">
-                        <div class="dropdown-item" style="padding-right:8px;">
-                            <a href="mailto:foliboni@gmail.com" class="dropdown-item-left" style="text-decoration:none;color:inherit;flex:1;min-width:0;">
-                                <span class="dropdown-icon email" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                </span>
-                                <span style="min-width:0;">
-                                    <span data-i18n="connect_email_label">E-mail</span>
-                                    <span class="dropdown-sub">foliboni@gmail.com</span>
-                                </span>
-                            </a>
-                            <button type="button" class="copy-inline-btn" onclick="copyEmail(event)" data-i18n="copy_email">Copiar</button>
-                        </div>
-                        <div class="dropdown-divider"></div>
-                        <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
-                            <span class="dropdown-item-left">
-                                <span class="dropdown-icon whatsapp" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                                </span>
-                                <span>
-                                    <span data-i18n="connect_wa_label">WhatsApp</span>
-                                    <span class="dropdown-sub">+55 54 99977-7842</span>
-                                </span>
-                            </span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                        </a>
-                    </div>
-                </div>
+                </nav>
+                <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Escuro</button>
             </div>
-        </nav>
-    </header>
+        </header>
 
-    <main class="page-shell">
-        <!-- Hero -->
-        <section class="hero fade-up">
-            <div class="hero-badge">
-                <span>DevOps</span>
-                <span class="sep">/</span>
-                <span>SRE</span>
-                <span class="sep">/</span>
-                <span>Infrastructure Analyst</span>
-            </div>
+        <main>
+            <section class="masthead">
+                <p class="kicker" data-i18n="kicker">DevOps · SRE · Infraestrutura em Nuvem</p>
+                <h1>Felipe Oliboni</h1>
+                <p class="lead" data-i18n="lead">
+                    Analista de Infraestrutura focado em cultura DevOps, práticas de SRE e ambientes Cloud. Formado em Física (UFSC) e Computação em Nuvem, trabalho com Linux, containers, CI/CD e eficiência operacional.
+                </p>
+            </section>
 
-            <h1 class="hero-title">Felipe Oliboni</h1>
-
-            <p class="hero-subtitle" data-i18n="hero_tagline">
-                Analista de Infraestrutura focado em cultura DevOps, práticas de SRE e ambientes Cloud escaláveis. Combinando base em Física e administração Linux para construir sistemas resilientes, automatizados e eficientes.
-            </p>
-
-            <div class="hero-actions">
-                <a href="resume.html" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    <span data-i18n="cta_resume">Currículo</span>
+            <section class="directory" aria-label="Links">
+                <a href="resume.html" class="dir-row">
+                    <span class="dir-num">01</span>
+                    <span class="dir-label" data-i18n="dir_resume">Currículo</span>
+                    <span class="dir-meta" data-i18n="dir_resume_meta">Experiência, formação e certificações</span>
+                    <span class="dir-arrow" aria-hidden="true">→</span>
                 </a>
 
-                <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                    <span data-i18n="cta_github">GitHub</span>
-                    <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);">@f0liboni</span>
+                <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer" class="dir-row">
+                    <span class="dir-num">02</span>
+                    <span class="dir-label">GitHub</span>
+                    <span class="dir-meta">github.com/f0liboni</span>
+                    <span class="dir-arrow" aria-hidden="true">↗</span>
                 </a>
 
-                <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
-                    <span data-i18n="cta_linkedin">LinkedIn</span>
+                <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer" class="dir-row">
+                    <span class="dir-num">03</span>
+                    <span class="dir-label">LinkedIn</span>
+                    <span class="dir-meta">linkedin.com/in/felipeoliboni</span>
+                    <span class="dir-arrow" aria-hidden="true">↗</span>
                 </a>
-            </div>
-        </section>
 
-        <!-- Bento Showcase Grid -->
-        <section class="bento-grid" aria-label="Overview">
-            <!-- Interactive Terminal -->
-            <article class="card terminal-card col-span-7 fade-up delay-1">
-                <div class="terminal-header">
-                    <div class="terminal-dots" aria-hidden="true">
-                        <span class="terminal-dot red"></span>
-                        <span class="terminal-dot yellow"></span>
-                        <span class="terminal-dot green"></span>
-                    </div>
-                    <span class="terminal-title">foliboni@cloud: ~</span>
-                    <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-emerald-bright);" data-i18n="card_terminal">Terminal Interativo</span>
+                <div class="dir-row interactive">
+                    <span class="dir-num">04</span>
+                    <a href="mailto:foliboni@gmail.com" class="dir-label" style="text-decoration:none;" data-i18n="dir_email">E-mail</a>
+                    <span class="dir-meta">
+                        <a href="mailto:foliboni@gmail.com" style="text-decoration:none;">foliboni@gmail.com</a>
+                        <button type="button" class="inline-action" onclick="copyEmail(event)" data-i18n="copy">copiar</button>
+                    </span>
+                    <a href="mailto:foliboni@gmail.com" class="dir-arrow" style="text-decoration:none;" aria-label="Send email">↗</a>
                 </div>
 
-                <div class="terminal-body" id="terminal-body">
-                    <div id="terminal-output"></div>
-                    <div class="term-input-row">
-                        <span class="term-prompt">foliboni@cloud:~$</span>
-                        <input
-                            type="text"
-                            id="terminal-input"
-                            class="term-input"
-                            autocomplete="off"
-                            spellcheck="false"
-                            aria-label="Terminal command input"
-                            placeholder="help"
-                        >
-                    </div>
+                <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer" class="dir-row">
+                    <span class="dir-num">05</span>
+                    <span class="dir-label" data-i18n="dir_whatsapp">WhatsApp</span>
+                    <span class="dir-meta">+55 54 99977-7842</span>
+                    <span class="dir-arrow" aria-hidden="true">↗</span>
+                </a>
+            </section>
+
+            <section class="glance" aria-label="Overview">
+                <div class="glance-col">
+                    <h2 data-i18n="glance_now_title">Atualmente</h2>
+                    <p data-i18n="glance_now_text">
+                        Analista de Infraestrutura na Incentiv (remoto), cuidando de GCP, servidores Linux em produção, CI/CD no GitLab e otimização de custos (-75% em GCP).
+                    </p>
                 </div>
 
-                <div class="terminal-hint">
-                    <span data-i18n="terminal_hint">Digite um comando ou clique:</span>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
-                        <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
-                        <button type="button" class="term-chip" data-term-cmd="certs">certs</button>
-                        <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
-                        <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
-                    </div>
+                <div class="glance-col">
+                    <h2 data-i18n="glance_edu_title">Formação</h2>
+                    <p data-i18n="glance_edu_text">
+                        Computação em Nuvem (Cruzeiro do Sul, 2025) e Bacharelado em Física (UFSC, 2022).
+                    </p>
                 </div>
-            </article>
 
-            <!-- Production Impact Metrics -->
-            <article class="card col-span-5 fade-up delay-2">
-                <div class="card-label">
-                    <span>//</span>
-                    <span data-i18n="card_impact">Impacto em Produção</span>
+                <div class="glance-col">
+                    <h2 data-i18n="glance_certs_title">Certificações</h2>
+                    <p data-i18n="glance_certs_text">
+                        GCP Associate Cloud Engineer, AWS Certified Cloud Practitioner e GitHub Foundations.
+                    </p>
                 </div>
-                <div class="metrics-stack">
-                    <div class="metric-item">
-                        <div class="metric-value">-75%</div>
-                        <div class="metric-info">
-                            <div class="metric-title" data-i18n="metric_cost_title">Redução de Custos GCP</div>
-                            <div class="metric-desc" data-i18n="metric_cost_desc">Auditoria e rightsizing em nuvem</div>
-                        </div>
-                    </div>
+            </section>
+        </main>
 
-                    <div class="metric-item">
-                        <div class="metric-value sky">&lt; 30m</div>
-                        <div class="metric-info">
-                            <div class="metric-title" data-i18n="metric_mttr_title">Resolução de Incidentes</div>
-                            <div class="metric-desc" data-i18n="metric_mttr_desc">Tempo médio de resposta em infra</div>
-                        </div>
-                    </div>
-
-                    <div class="metric-item">
-                        <div class="metric-value indigo">3x</div>
-                        <div class="metric-info">
-                            <div class="metric-title" data-i18n="metric_certs_title">Certificações Cloud &amp; DevOps</div>
-                            <div class="metric-desc" data-i18n="metric_certs_desc">GCP · AWS · GitHub Foundations</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Stack & Tooling -->
-            <article class="card col-span-6 fade-up delay-3">
-                <div class="card-label">
-                    <span>//</span>
-                    <span data-i18n="card_stack">Stack &amp; Ferramentas</span>
-                </div>
-                <div class="skill-groups">
-                    <div>
-                        <div class="skill-group-title" data-i18n="stack_cloud">Cloud &amp; Sistemas</div>
-                        <div class="pill-list">
-                            <span class="pill">Google Cloud Platform</span>
-                            <span class="pill">AWS</span>
-                            <span class="pill">Linux</span>
-                            <span class="pill">GSuite</span>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="skill-group-title" data-i18n="stack_containers">Containers &amp; IaC</div>
-                        <div class="pill-list">
-                            <span class="pill">Kubernetes</span>
-                            <span class="pill">Docker</span>
-                            <span class="pill">Terraform</span>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="skill-group-title" data-i18n="stack_devops">Automação &amp; Código</div>
-                        <div class="pill-list">
-                            <span class="pill">CI/CD</span>
-                            <span class="pill">Git</span>
-                            <span class="pill">Python</span>
-                            <span class="pill">SQL</span>
-                            <span class="pill">n8n</span>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Direct Connect Links -->
-            <article class="card col-span-6 fade-up delay-4">
-                <div class="card-label">
-                    <span>//</span>
-                    <span data-i18n="card_connect">Links Diretos</span>
-                </div>
-                <div class="connect-list">
-                    <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer" class="connect-tile">
-                        <div class="connect-tile-left">
-                            <span class="connect-tile-icon" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                            </span>
-                            <div style="min-width:0;">
-                                <div class="connect-tile-name">GitHub</div>
-                                <div class="connect-tile-handle">@f0liboni</div>
-                            </div>
-                        </div>
-                        <svg class="connect-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-
-                    <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer" class="connect-tile">
-                        <div class="connect-tile-left">
-                            <span class="connect-tile-icon" style="color:var(--accent-sky);" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
-                            </span>
-                            <div style="min-width:0;">
-                                <div class="connect-tile-name">LinkedIn</div>
-                                <div class="connect-tile-handle">/in/felipeoliboni</div>
-                            </div>
-                        </div>
-                        <svg class="connect-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-
-                    <a href="mailto:foliboni@gmail.com" class="connect-tile">
-                        <div class="connect-tile-left">
-                            <span class="connect-tile-icon" style="color:var(--accent-indigo);" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            </span>
-                            <div style="min-width:0;">
-                                <div class="connect-tile-name" data-i18n="connect_email_label">E-mail</div>
-                                <div class="connect-tile-handle">foliboni@gmail.com</div>
-                            </div>
-                        </div>
-                        <svg class="connect-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-
-                    <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer" class="connect-tile">
-                        <div class="connect-tile-left">
-                            <span class="connect-tile-icon" style="color:var(--accent-whatsapp);" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                            </span>
-                            <div style="min-width:0;">
-                                <div class="connect-tile-name" data-i18n="connect_wa_label">WhatsApp</div>
-                                <div class="connect-tile-handle">+55 54 99977-7842</div>
-                            </div>
-                        </div>
-                        <svg class="connect-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-
-                    <a href="resume.html" class="connect-tile" style="grid-column:1 / -1;">
-                        <div class="connect-tile-left">
-                            <span class="connect-tile-icon" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                            </span>
-                            <div style="min-width:0;">
-                                <div class="connect-tile-name" data-i18n="view_resume">Ver Currículo</div>
-                                <div class="connect-tile-handle" data-i18n="connect_resume_desc">Experiência completa</div>
-                            </div>
-                        </div>
-                        <svg class="connect-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </article>
-        </section>
-
-        <footer class="site-footer">
-            <span>&copy; 2026 Felipe Oliboni · foliboni.dev</span>
-            <div class="footer-links">
+        <footer class="colophon">
+            <span>Felipe Oliboni · foliboni.dev</span>
+            <div class="colophon-links">
                 <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="resume.html" data-i18n="resume">Currículo</a>
             </div>
         </footer>
-    </main>
+    </div>
 
     <script src="i18n.js"></script>
-    <script src="app.js"></script>
-    <script src="bg-canvas.js"></script>
 </body>
 </html>

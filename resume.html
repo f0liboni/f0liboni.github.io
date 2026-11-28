@@ -5,302 +5,147 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currículo — Felipe Oliboni</title>
     <meta name="description" content="Currículo de Felipe Oliboni — DevOps, SRE & Infrastructure Analyst.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2306080c%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2254%22 fill=%22%2334d399%22 font-family=%22monospace%22 font-weight=%22bold%22>&gt;_</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23161614%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23f4f1ea%22 font-family=%22Georgia,serif%22>F.</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
     <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
 <body data-page="resume">
-    <canvas id="topology-bg" aria-hidden="true"></canvas>
-    <div class="ambient-aura" aria-hidden="true"></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="index.html" class="site-id">foliboni.dev</a>
 
-    <!-- Floating Glass Navigation -->
-    <header class="navbar-wrap">
-        <nav class="navbar" aria-label="Main navigation">
-            <div style="display:flex;align-items:center;gap:12px;">
-                <a href="index.html" class="brand-link">
-                    <span class="brand-prompt">&gt;_</span>
-                    <span>foliboni.dev</span>
-                </a>
-                <span class="status-pill">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span data-i18n="status_online">SYS: OPERACIONAL</span>
-                </span>
-            </div>
-
-            <div class="nav-controls">
-                <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <div class="topbar-right">
+                <nav class="lang-nav" aria-label="Language">
                     <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                    <span class="lang-sep">/</span>
                     <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                    <span class="lang-sep">/</span>
                     <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
-                </div>
-
-                <div class="contact-menu" id="contact-menu">
-                    <button type="button" id="contact-trigger" class="contact-trigger" onclick="toggleContactMenu(event)" aria-expanded="false" aria-haspopup="true">
-                        <span data-i18n="contact">Contato</span>
-                        <svg class="contact-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-
-                    <div class="contact-dropdown" role="menu">
-                        <div class="dropdown-item" style="padding-right:8px;">
-                            <a href="mailto:foliboni@gmail.com" class="dropdown-item-left" style="text-decoration:none;color:inherit;flex:1;min-width:0;">
-                                <span class="dropdown-icon email" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                </span>
-                                <span style="min-width:0;">
-                                    <span data-i18n="connect_email_label">E-mail</span>
-                                    <span class="dropdown-sub">foliboni@gmail.com</span>
-                                </span>
-                            </a>
-                            <button type="button" class="copy-inline-btn" onclick="copyEmail(event)" data-i18n="copy_email">Copiar</button>
-                        </div>
-                        <div class="dropdown-divider"></div>
-                        <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
-                            <span class="dropdown-item-left">
-                                <span class="dropdown-icon whatsapp" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                                </span>
-                                <span>
-                                    <span data-i18n="connect_wa_label">WhatsApp</span>
-                                    <span class="dropdown-sub">+55 54 99977-7842</span>
-                                </span>
-                            </span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                        </a>
-                    </div>
-                </div>
+                </nav>
+                <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Escuro</button>
             </div>
-        </nav>
-    </header>
+        </header>
 
-    <main class="page-shell">
-        <!-- Action Bar -->
-        <div class="resume-topbar fade-up">
-            <a href="index.html" class="btn btn-ghost">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                <span data-i18n="back">Voltar</span>
-            </a>
-
-            <button type="button" onclick="window.print()" class="btn btn-ghost">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-                <span data-i18n="print_pdf">Salvar PDF / Imprimir</span>
-            </button>
+        <div class="cv-actions">
+            <a href="index.html" class="text-link">← <span data-i18n="back">Voltar</span></a>
+            <button type="button" onclick="window.print()" class="text-link" data-i18n="print_pdf">Imprimir / PDF</button>
         </div>
 
-        <!-- Resume Header Card -->
-        <section class="card resume-header-card fade-up delay-1">
-            <div>
-                <h1 class="resume-name">Felipe Oliboni</h1>
-                <p class="resume-role">DevOps · SRE · Infrastructure Analyst</p>
-            </div>
+        <main>
+            <section class="cv-header">
+                <h1>Felipe Oliboni</h1>
+                <p class="cv-role">DevOps · SRE · Infrastructure Analyst</p>
+                <div class="cv-contacts">
+                    <a href="mailto:foliboni@gmail.com">foliboni@gmail.com</a>
+                    <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer">+55 54 99977-7842</a>
+                    <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">github.com/f0liboni</a>
+                    <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">linkedin.com/in/felipeoliboni</a>
+                </div>
+            </section>
 
-            <div class="resume-contact-pills">
-                <a href="mailto:foliboni@gmail.com" class="resume-contact-pill">
-                    <span>foliboni@gmail.com</span>
-                </a>
-                <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer" class="resume-contact-pill">
-                    <span>WhatsApp</span>
-                </a>
-                <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer" class="resume-contact-pill">
-                    <span>github.com/f0liboni</span>
-                </a>
-                <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer" class="resume-contact-pill">
-                    <span>linkedin.com/in/felipeoliboni</span>
-                </a>
-            </div>
-        </section>
+            <!-- Summary -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="summary_title">Resumo</h2>
+                <p class="cv-summary" data-i18n="summary_text">
+                    Analista de Infraestrutura focado na cultura DevOps e práticas de SRE. Com base sólida em administração Linux e experiência em ambientes Cloud, atuo no gerenciamento de recursos de infraestrutura. Tenho experiência com a implementação de containers, suporte a fluxos de CI/CD e otimização de custos operacionais.
+                </p>
+            </section>
 
-        <!-- Main 2-Column Content -->
-        <div class="resume-layout">
-            <!-- Left Primary Column -->
-            <div class="resume-col">
-                <!-- Summary -->
-                <section class="card fade-up delay-2">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="summary_title">Resumo</span>
-                    </h2>
-                    <p style="color:#cbd5e1;font-size:0.95rem;line-height:1.75;" data-i18n="summary_text">
-                        Analista de Infraestrutura focado na cultura DevOps e práticas de SRE. Com base sólida em administração Linux e experiência em ambientes Cloud, atuo no gerenciamento de recursos de infraestrutura. Tenho experiência com a implementação de containers, suporte a fluxos de CI/CD e otimização de custos operacionais.
-                    </p>
-                </section>
-
-                <!-- Experience Timeline -->
-                <section class="card fade-up delay-3">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="exp_title">Experiência</span>
-                    </h2>
-
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <span class="timeline-dot" aria-hidden="true"></span>
-                            <div class="timeline-head">
-                                <h3 class="timeline-company">Incentiv</h3>
-                                <span class="timeline-date" data-i18n="exp_incentiv_date">Jun. 2022 – Presente</span>
-                            </div>
-                            <p class="timeline-role" data-i18n="exp_incentiv_role">Analista de Infraestrutura · Remoto</p>
-                            <ul class="timeline-bullets">
-                                <li data-i18n="exp_incentiv_b1">Monitoramento e manutenção da infraestrutura no Google Cloud Platform.</li>
-                                <li data-i18n="exp_incentiv_b2">Administração de servidores Linux em produção, garantindo estabilidade.</li>
-                                <li data-i18n="exp_incentiv_b3">Auditoria e ajuste de recursos no GCP, reduzindo custos em 75%.</li>
-                                <li data-i18n="exp_incentiv_b4">Implementação de fluxos CI/CD no GitLab.</li>
-                            </ul>
+            <!-- Experience -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="exp_title">Experiência</h2>
+                <div class="entry-list">
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Incentiv</h3>
+                            <span class="entry-date" data-i18n="exp_incentiv_date">Jun. 2022 – Presente</span>
                         </div>
+                        <p class="entry-sub" data-i18n="exp_incentiv_role">Analista de Infraestrutura (Remoto)</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="exp_incentiv_b1">Monitoramento e manutenção da infraestrutura no Google Cloud Platform.</li>
+                            <li data-i18n="exp_incentiv_b2">Administração de servidores Linux em produção, garantindo estabilidade.</li>
+                            <li data-i18n="exp_incentiv_b3">Auditoria e ajuste de recursos no GCP, reduzindo custos em 75%.</li>
+                            <li data-i18n="exp_incentiv_b4">Implementação de fluxos CI/CD no GitLab.</li>
+                        </ul>
+                    </article>
 
-                        <div class="timeline-item">
-                            <span class="timeline-dot" aria-hidden="true"></span>
-                            <div class="timeline-head">
-                                <h3 class="timeline-company">SCA Contabilidade</h3>
-                                <span class="timeline-date" data-i18n="exp_sca_date">Fev. 2022 – Jun. 2022</span>
-                            </div>
-                            <p class="timeline-role" data-i18n="exp_sca_role">Analista de Infraestrutura · Florianópolis, SC</p>
-                            <ul class="timeline-bullets">
-                                <li data-i18n="exp_sca_b1">Reorganização de políticas de setor, diretórios e permissões.</li>
-                                <li data-i18n="exp_sca_b2">Suporte técnico para infraestrutura local, rede e Active Directory.</li>
-                                <li data-i18n="exp_sca_b3">Resolução de problemas com tempo médio inferior a 30 minutos.</li>
-                            </ul>
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">SCA Contabilidade</h3>
+                            <span class="entry-date" data-i18n="exp_sca_date">Fev. 2022 – Jun. 2022</span>
                         </div>
+                        <p class="entry-sub" data-i18n="exp_sca_role">Analista de Infraestrutura (Florianópolis, SC)</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="exp_sca_b1">Reorganização de políticas de setor, diretórios e permissões.</li>
+                            <li data-i18n="exp_sca_b2">Suporte técnico para infraestrutura local, rede e Active Directory.</li>
+                            <li data-i18n="exp_sca_b3">Resolução de problemas com tempo médio inferior a 30 minutos.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="edu_title">Educação</h2>
+                <div class="entry-list">
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Universidade Cruzeiro do Sul</h3>
+                            <span class="entry-date" data-i18n="edu_cloud_date">Concl. Dez. 2025</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="edu_cloud">CST em Computação em Nuvem</p>
+                    </article>
+
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Universidade Federal de Santa Catarina</h3>
+                            <span class="entry-date" data-i18n="edu_physics_date">Concl. Ago. 2022</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="edu_physics">Bacharelado em Física</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="skills_title">Habilidades</h2>
+                <div class="meta-grid">
+                    <div class="meta-row">
+                        <span class="meta-row-label" data-i18n="skills_tech">Técnicas</span>
+                        <span class="meta-row-val">Google Cloud Platform, AWS, Linux, Kubernetes, Docker, Git, CI/CD, Terraform, Python, SQL, GSuite, n8n.</span>
                     </div>
-                </section>
-
-                <!-- Education -->
-                <section class="card fade-up delay-4">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="edu_title">Educação</span>
-                    </h2>
-                    <div class="edu-list">
-                        <div class="edu-item">
-                            <h3 class="edu-school">Universidade Cruzeiro do Sul</h3>
-                            <p class="edu-degree" data-i18n="edu_cloud">CST em Computação em Nuvem (Concl: Dez. 2025)</p>
-                        </div>
-                        <div class="edu-item">
-                            <h3 class="edu-school">Universidade Federal de Santa Catarina</h3>
-                            <p class="edu-degree" data-i18n="edu_physics">Bacharelado em Física (Concl: Ago. 2022)</p>
-                        </div>
+                    <div class="meta-row">
+                        <span class="meta-row-label" data-i18n="skills_lang">Idiomas</span>
+                        <span class="meta-row-val" data-i18n="skills_lang_list">Português (Nativo), Inglês (C1), Italiano (B1).</span>
                     </div>
-                </section>
-            </div>
+                </div>
+            </section>
 
-            <!-- Right Sidebar Column -->
-            <aside class="resume-col">
-                <!-- Certifications -->
-                <section class="card fade-up delay-2">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="cert_title">Certificações</span>
-                    </h2>
-                    <div class="cert-list">
-                        <div class="cert-item">
-                            <span class="cert-badge gcp">GCP</span>
-                            <div>
-                                <div class="cert-name">Associate Cloud Engineer</div>
-                                <div class="cert-issuer">Google Cloud</div>
-                            </div>
-                        </div>
-                        <div class="cert-item">
-                            <span class="cert-badge aws">AWS</span>
-                            <div>
-                                <div class="cert-name">Certified Cloud Practitioner</div>
-                                <div class="cert-issuer">Amazon Web Services</div>
-                            </div>
-                        </div>
-                        <div class="cert-item">
-                            <span class="cert-badge gh">GH</span>
-                            <div>
-                                <div class="cert-name">GitHub Foundations</div>
-                                <div class="cert-issuer">GitHub</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+            <!-- Certifications -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="cert_title">Certificações</h2>
+                <ul class="plain-list">
+                    <li>Associate Cloud Engineer <span class="muted">Google Cloud (GCP)</span></li>
+                    <li>Certified Cloud Practitioner <span class="muted">Amazon Web Services (AWS)</span></li>
+                    <li>GitHub Foundations <span class="muted">GitHub</span></li>
+                </ul>
+            </section>
+        </main>
 
-                <!-- Technical Skills -->
-                <section class="card fade-up delay-3">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="skills_title">Habilidades</span>
-                    </h2>
-                    <div class="skill-groups">
-                        <div>
-                            <div class="skill-group-title" data-i18n="stack_cloud">Cloud &amp; Sistemas</div>
-                            <div class="pill-list">
-                                <span class="pill">GCP</span>
-                                <span class="pill">AWS</span>
-                                <span class="pill">Linux</span>
-                                <span class="pill">GSuite</span>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="skill-group-title" data-i18n="stack_containers">Containers &amp; IaC</div>
-                            <div class="pill-list">
-                                <span class="pill">Kubernetes</span>
-                                <span class="pill">Docker</span>
-                                <span class="pill">Terraform</span>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="skill-group-title" data-i18n="stack_devops">Automação &amp; Código</div>
-                            <div class="pill-list">
-                                <span class="pill">Git</span>
-                                <span class="pill">CI/CD</span>
-                                <span class="pill">Python</span>
-                                <span class="pill">SQL</span>
-                                <span class="pill">n8n</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Languages -->
-                <section class="card fade-up delay-4">
-                    <h2 class="card-label">
-                        <span>//</span>
-                        <span data-i18n="skills_lang">Idiomas</span>
-                    </h2>
-                    <div class="lang-list">
-                        <div>
-                            <div class="lang-row-head">
-                                <span data-i18n="lang_pt">Português</span>
-                                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);" data-i18n="lang_pt_level">Nativo</span>
-                            </div>
-                            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%;"></div></div>
-                        </div>
-                        <div>
-                            <div class="lang-row-head">
-                                <span data-i18n="lang_en">Inglês</span>
-                                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);" data-i18n="lang_en_level">C1 · Avançado</span>
-                            </div>
-                            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:86%;"></div></div>
-                        </div>
-                        <div>
-                            <div class="lang-row-head">
-                                <span data-i18n="lang_it">Italiano</span>
-                                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);" data-i18n="lang_it_level">B1 · Intermediário</span>
-                            </div>
-                            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:58%;"></div></div>
-                        </div>
-                    </div>
-                </section>
-            </aside>
-        </div>
-
-        <footer class="site-footer">
-            <span>&copy; 2026 Felipe Oliboni · foliboni.dev</span>
-            <div class="footer-links">
+        <footer class="colophon">
+            <span>Felipe Oliboni · foliboni.dev</span>
+            <div class="colophon-links">
                 <a href="index.html" data-i18n="back">Voltar</a>
                 <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </footer>
-    </main>
+    </div>
 
     <script src="i18n.js"></script>
-    <script src="app.js"></script>
-    <script src="bg-canvas.js"></script>
 </body>
 </html>

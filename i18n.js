@@ -1,206 +1,158 @@
 const translations = {
     pt: {
-        // Global / Nav
-        status_online: "SYS: OPERACIONAL",
-        contact: "Contato",
-        copy_email: "Copiar",
-        email_copied: "E-mail copiado para a área de transferência!",
+        // Nav & Global
+        theme_dark: "Escuro",
+        theme_light: "Claro",
+        copy: "copiar",
+        email_copied: "E-mail copiado.",
         back: "Voltar",
-        print_pdf: "Salvar PDF / Imprimir",
+        print_pdf: "Imprimir / PDF",
         resume: "Currículo",
-        view_resume: "Ver Currículo",
 
-        // Index Hero
-        hero_tagline: "Analista de Infraestrutura focado em cultura DevOps, práticas de SRE e ambientes Cloud escaláveis. Combinando base em Física e administração Linux para construir sistemas resilientes, automatizados e eficientes.",
-        cta_resume: "Currículo",
-        cta_github: "GitHub",
-        cta_linkedin: "LinkedIn",
+        // Index
+        kicker: "DevOps · SRE · Infraestrutura em Nuvem",
+        lead: "Analista de Infraestrutura focado em cultura DevOps, práticas de SRE e ambientes Cloud. Formado em Física (UFSC) e Computação em Nuvem, trabalho com Linux, containers, CI/CD e eficiência operacional.",
+        dir_resume: "Currículo",
+        dir_resume_meta: "Experiência, formação e certificações",
+        dir_email: "E-mail",
+        dir_whatsapp: "WhatsApp",
 
-        // Index Bento Cards
-        card_terminal: "Terminal Interativo",
-        terminal_hint: "Digite um comando ou clique:",
-        card_impact: "Impacto em Produção",
-        metric_cost_title: "Redução de Custos GCP",
-        metric_cost_desc: "Auditoria e rightsizing em nuvem",
-        metric_mttr_title: "Resolução de Incidentes",
-        metric_mttr_desc: "Tempo médio de resposta em infra",
-        metric_certs_title: "Certificações Cloud & DevOps",
-        metric_certs_desc: "GCP · AWS · GitHub Foundations",
+        glance_now_title: "Atualmente",
+        glance_now_text: "Analista de Infraestrutura na Incentiv (remoto), cuidando de GCP, servidores Linux em produção, CI/CD no GitLab e otimização de custos (-75% em GCP).",
+        glance_edu_title: "Formação",
+        glance_edu_text: "Computação em Nuvem (Cruzeiro do Sul, 2025) e Bacharelado em Física (UFSC, 2022).",
+        glance_certs_title: "Certificações",
+        glance_certs_text: "GCP Associate Cloud Engineer, AWS Certified Cloud Practitioner e GitHub Foundations.",
 
-        card_stack: "Stack & Ferramentas",
-        stack_cloud: "Cloud & Sistemas",
-        stack_containers: "Containers & IaC",
-        stack_devops: "Automação & Código",
-
-        card_connect: "Links Diretos",
-        connect_resume_desc: "Experiência completa",
-        connect_email_label: "E-mail",
-        connect_wa_label: "WhatsApp",
-
-        // Resume Page
+        // Resume
         page_title_resume: "Currículo — Felipe Oliboni",
         summary_title: "Resumo",
         summary_text: "Analista de Infraestrutura focado na cultura DevOps e práticas de SRE. Com base sólida em administração Linux e experiência em ambientes Cloud, atuo no gerenciamento de recursos de infraestrutura. Tenho experiência com a implementação de containers, suporte a fluxos de CI/CD e otimização de custos operacionais.",
-        skills_title: "Habilidades",
-        skills_tech: "Técnicas",
-        skills_lang: "Idiomas",
-        lang_pt: "Português",
-        lang_pt_level: "Nativo",
-        lang_en: "Inglês",
-        lang_en_level: "C1 · Avançado",
-        lang_it: "Italiano",
-        lang_it_level: "B1 · Intermediário",
         exp_title: "Experiência",
-        exp_incentiv_role: "Analista de Infraestrutura · Remoto",
+        exp_incentiv_role: "Analista de Infraestrutura (Remoto)",
         exp_incentiv_date: "Jun. 2022 – Presente",
         exp_incentiv_b1: "Monitoramento e manutenção da infraestrutura no Google Cloud Platform.",
         exp_incentiv_b2: "Administração de servidores Linux em produção, garantindo estabilidade.",
         exp_incentiv_b3: "Auditoria e ajuste de recursos no GCP, reduzindo custos em 75%.",
         exp_incentiv_b4: "Implementação de fluxos CI/CD no GitLab.",
-        exp_sca_role: "Analista de Infraestrutura · Florianópolis, SC",
+        exp_sca_role: "Analista de Infraestrutura (Florianópolis, SC)",
         exp_sca_date: "Fev. 2022 – Jun. 2022",
         exp_sca_b1: "Reorganização de políticas de setor, diretórios e permissões.",
         exp_sca_b2: "Suporte técnico para infraestrutura local, rede e Active Directory.",
         exp_sca_b3: "Resolução de problemas com tempo médio inferior a 30 minutos.",
         edu_title: "Educação",
-        edu_cloud: "CST em Computação em Nuvem (Concl: Dez. 2025)",
-        edu_physics: "Bacharelado em Física (Concl: Ago. 2022)",
+        edu_cloud: "CST em Computação em Nuvem",
+        edu_cloud_date: "Concl. Dez. 2025",
+        edu_physics: "Bacharelado em Física",
+        edu_physics_date: "Concl. Ago. 2022",
+        skills_title: "Habilidades",
+        skills_tech: "Técnicas",
+        skills_lang: "Idiomas",
+        skills_lang_list: "Português (Nativo), Inglês (C1), Italiano (B1).",
         cert_title: "Certificações"
     },
     en: {
-        // Global / Nav
-        status_online: "SYS: OPERATIONAL",
-        contact: "Contact",
-        copy_email: "Copy",
-        email_copied: "Email copied to clipboard!",
+        // Nav & Global
+        theme_dark: "Dark",
+        theme_light: "Light",
+        copy: "copy",
+        email_copied: "Email copied.",
         back: "Back",
-        print_pdf: "Save PDF / Print",
+        print_pdf: "Print / PDF",
         resume: "Resume",
-        view_resume: "View Resume",
 
-        // Index Hero
-        hero_tagline: "Infrastructure Analyst focused on DevOps culture, SRE practices, and scalable Cloud environments. Blending a Physics background with Linux administration to engineer resilient, automated, and cost-efficient systems.",
-        cta_resume: "Resume",
-        cta_github: "GitHub",
-        cta_linkedin: "LinkedIn",
+        // Index
+        kicker: "DevOps · SRE · Cloud Infrastructure",
+        lead: "Infrastructure Analyst focused on DevOps culture, SRE practices, and Cloud environments. With degrees in Physics (UFSC) and Cloud Computing, I work with Linux, containers, CI/CD, and operational efficiency.",
+        dir_resume: "Resume",
+        dir_resume_meta: "Experience, education, and certifications",
+        dir_email: "Email",
+        dir_whatsapp: "WhatsApp",
 
-        // Index Bento Cards
-        card_terminal: "Interactive Terminal",
-        terminal_hint: "Type a command or click:",
-        card_impact: "Production Impact",
-        metric_cost_title: "GCP Cost Reduction",
-        metric_cost_desc: "Cloud resource auditing & tuning",
-        metric_mttr_title: "Incident Resolution",
-        metric_mttr_desc: "Average infrastructure response time",
-        metric_certs_title: "Cloud & DevOps Certs",
-        metric_certs_desc: "GCP · AWS · GitHub Foundations",
+        glance_now_title: "Currently",
+        glance_now_text: "Infrastructure Analyst at Incentiv (remote), managing GCP, production Linux servers, GitLab CI/CD pipelines, and cloud cost optimization (-75% on GCP).",
+        glance_edu_title: "Education",
+        glance_edu_text: "Associate Degree in Cloud Computing (Cruzeiro do Sul, 2025) and B.Sc. in Physics (UFSC, 2022).",
+        glance_certs_title: "Certifications",
+        glance_certs_text: "GCP Associate Cloud Engineer, AWS Certified Cloud Practitioner, and GitHub Foundations.",
 
-        card_stack: "Stack & Tooling",
-        stack_cloud: "Cloud & Systems",
-        stack_containers: "Containers & IaC",
-        stack_devops: "Automation & Code",
-
-        card_connect: "Direct Links",
-        connect_resume_desc: "Full career timeline",
-        connect_email_label: "Email",
-        connect_wa_label: "WhatsApp",
-
-        // Resume Page
+        // Resume
         page_title_resume: "Resume — Felipe Oliboni",
         summary_title: "Summary",
         summary_text: "Infrastructure Analyst focused on DevOps culture and SRE practices. With a solid background in Linux administration and experience in Cloud environments, I manage infrastructure resources. Experienced in container implementation, CI/CD workflow support, and operational cost optimization.",
-        skills_title: "Skills",
-        skills_tech: "Technical",
-        skills_lang: "Languages",
-        lang_pt: "Portuguese",
-        lang_pt_level: "Native",
-        lang_en: "English",
-        lang_en_level: "C1 · Advanced",
-        lang_it: "Italian",
-        lang_it_level: "B1 · Intermediate",
         exp_title: "Experience",
-        exp_incentiv_role: "Infrastructure Analyst · Remote",
+        exp_incentiv_role: "Infrastructure Analyst (Remote)",
         exp_incentiv_date: "Jun. 2022 – Present",
         exp_incentiv_b1: "Infrastructure monitoring and maintenance on Google Cloud Platform.",
         exp_incentiv_b2: "Production Linux server administration, ensuring stability.",
         exp_incentiv_b3: "GCP resource auditing and tuning, reducing costs by 75%.",
         exp_incentiv_b4: "Implementation of CI/CD pipelines in GitLab.",
-        exp_sca_role: "Infrastructure Analyst · Florianópolis, SC",
+        exp_sca_role: "Infrastructure Analyst (Florianópolis, SC)",
         exp_sca_date: "Feb. 2022 – Jun. 2022",
         exp_sca_b1: "Reorganization of department policies, directories, and permissions.",
         exp_sca_b2: "Technical support for local infrastructure, network, and Active Directory.",
         exp_sca_b3: "Issue resolution with an average time under 30 minutes.",
         edu_title: "Education",
-        edu_cloud: "Associate Degree in Cloud Computing (Grad: Dec 2025)",
-        edu_physics: "Bachelor of Physics (Grad: Aug 2022)",
+        edu_cloud: "Associate Degree in Cloud Computing",
+        edu_cloud_date: "Grad. Dec. 2025",
+        edu_physics: "Bachelor of Physics",
+        edu_physics_date: "Grad. Aug. 2022",
+        skills_title: "Skills",
+        skills_tech: "Technical",
+        skills_lang: "Languages",
+        skills_lang_list: "Portuguese (Native), English (C1), Italian (B1).",
         cert_title: "Certifications"
     },
     it: {
-        // Global / Nav
-        status_online: "SYS: OPERATIVO",
-        contact: "Contatti",
-        copy_email: "Copia",
-        email_copied: "Email copiata negli appunti!",
+        // Nav & Global
+        theme_dark: "Scuro",
+        theme_light: "Chiaro",
+        copy: "copia",
+        email_copied: "Email copiata.",
         back: "Indietro",
-        print_pdf: "Salva PDF / Stampa",
+        print_pdf: "Stampa / PDF",
         resume: "Curriculum",
-        view_resume: "Vedi Curriculum",
 
-        // Index Hero
-        hero_tagline: "Analista di Infrastruttura focalizzato sulla cultura DevOps, pratiche SRE e ambienti Cloud scalabili. Unisco una formazione in Fisica all'amministrazione Linux per progettare sistemi resilienti, automatizzati ed efficienti.",
-        cta_resume: "Curriculum",
-        cta_github: "GitHub",
-        cta_linkedin: "LinkedIn",
+        // Index
+        kicker: "DevOps · SRE · Infrastruttura Cloud",
+        lead: "Analista di Infrastruttura focalizzato sulla cultura DevOps, pratiche SRE e ambienti Cloud. Laureato in Fisica (UFSC) e Cloud Computing, lavoro con Linux, container, CI/CD ed efficienza operativa.",
+        dir_resume: "Curriculum",
+        dir_resume_meta: "Esperienza, istruzione e certificazioni",
+        dir_email: "Email",
+        dir_whatsapp: "WhatsApp",
 
-        // Index Bento Cards
-        card_terminal: "Terminale Interattivo",
-        terminal_hint: "Digita un comando o clicca:",
-        card_impact: "Impatto in Produzione",
-        metric_cost_title: "Riduzione Costi GCP",
-        metric_cost_desc: "Audit e ottimizzazione risorse cloud",
-        metric_mttr_title: "Risoluzione Incidenti",
-        metric_mttr_desc: "Tempo medio di risposta infrastruttura",
-        metric_certs_title: "Certificazioni Cloud & DevOps",
-        metric_certs_desc: "GCP · AWS · GitHub Foundations",
+        glance_now_title: "Attualmente",
+        glance_now_text: "Analista di Infrastruttura presso Incentiv (remoto), su GCP, server Linux in produzione, pipeline CI/CD su GitLab e ottimizzazione dei costi (-75% su GCP).",
+        glance_edu_title: "Istruzione",
+        glance_edu_text: "Cloud Computing (Cruzeiro do Sul, 2025) e Laurea in Fisica (UFSC, 2022).",
+        glance_certs_title: "Certificazioni",
+        glance_certs_text: "GCP Associate Cloud Engineer, AWS Certified Cloud Practitioner e GitHub Foundations.",
 
-        card_stack: "Stack & Strumenti",
-        stack_cloud: "Cloud & Sistemi",
-        stack_containers: "Container & IaC",
-        stack_devops: "Automazione & Codice",
-
-        card_connect: "Link Diretti",
-        connect_resume_desc: "Esperienza completa",
-        connect_email_label: "Email",
-        connect_wa_label: "WhatsApp",
-
-        // Resume Page
+        // Resume
         page_title_resume: "Curriculum — Felipe Oliboni",
         summary_title: "Sommario",
         summary_text: "Analista di Infrastruttura focalizzato sulla cultura DevOps e sulle pratiche SRE. Con una solida base nell'amministrazione Linux e esperienza in ambienti Cloud, mi occupo della gestione delle risorse infrastrutturali. Ho esperienza nell'implementazione di container, nel supporto ai flussi CI/CD e nell'ottimizzazione dei costi operativi.",
-        skills_title: "Competenze",
-        skills_tech: "Tecniche",
-        skills_lang: "Lingue",
-        lang_pt: "Portoghese",
-        lang_pt_level: "Madrelingua",
-        lang_en: "Inglese",
-        lang_en_level: "C1 · Avanzato",
-        lang_it: "Italiano",
-        lang_it_level: "B1 · Intermedio",
         exp_title: "Esperienza",
-        exp_incentiv_role: "Analista di Infrastruttura · Remoto",
+        exp_incentiv_role: "Analista di Infrastruttura (Remoto)",
         exp_incentiv_date: "Giu. 2022 – Presente",
         exp_incentiv_b1: "Monitoraggio e manutenzione dell'infrastruttura su Google Cloud Platform.",
         exp_incentiv_b2: "Amministrazione di server Linux in produzione, garantendo stabilità.",
         exp_incentiv_b3: "Audit e ottimizzazione delle risorse GCP, riducendo i costi del 75%.",
         exp_incentiv_b4: "Implementazione di pipeline CI/CD in GitLab.",
-        exp_sca_role: "Analista di Infrastruttura · Florianópolis, SC",
+        exp_sca_role: "Analista di Infrastruttura (Florianópolis, SC)",
         exp_sca_date: "Feb. 2022 – Giu. 2022",
         exp_sca_b1: "Riorganizzazione delle policy di settore, directory e permessi.",
         exp_sca_b2: "Supporto tecnico per l'infrastruttura locale, la rete e Active Directory.",
         exp_sca_b3: "Risoluzione dei problemi con un tempo medio inferiore a 30 minuti.",
         edu_title: "Istruzione",
-        edu_cloud: "Corso Superiore di Tecnologia in Cloud Computing (Fine: Dic 2025)",
-        edu_physics: "Laurea in Fisica (Fine: Ago 2022)",
+        edu_cloud: "Corso Superiore di Tecnologia in Cloud Computing",
+        edu_cloud_date: "Fine Dic. 2025",
+        edu_physics: "Laurea in Fisica",
+        edu_physics_date: "Fine Ago. 2022",
+        skills_title: "Competenze",
+        skills_tech: "Tecniche",
+        skills_lang: "Lingue",
+        skills_lang_list: "Portoghese (Madrelingua), Inglese (C1), Italiano (B1).",
         cert_title: "Certificazioni"
     }
 };
@@ -220,9 +172,7 @@ function applyLanguage(lang) {
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-            el.textContent = dict[key];
-        }
+        if (dict[key]) el.textContent = dict[key];
     });
 
     if (document.body.dataset.page === 'resume' && dict.page_title_resume) {
@@ -238,6 +188,10 @@ function applyLanguage(lang) {
     if (activeBtn) {
         activeBtn.classList.add('active');
         activeBtn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (typeof updateThemeButtonLabel === 'function') {
+        updateThemeButtonLabel();
     }
 }
 
