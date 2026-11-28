@@ -54,10 +54,23 @@ function copyEmail(event) {
         ? translations[lang].email_copied
         : 'Email copied.';
 
+    const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+    };
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => showToast(msg)).catch(() => showToast(email));
+        navigator.clipboard.writeText(email).then(() => showToast(msg)).catch(fallbackCopy);
     } else {
-        showToast(email);
+        fallbackCopy();
     }
 }
 
