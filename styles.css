@@ -1,0 +1,633 @@
+/* ==========================================================================
+   Felipe Oliboni — Editorial Swiss / Archival Paper Stylesheet
+   ========================================================================== */
+
+:root {
+    --bg: #f4f1ea;
+    --bg-hover: #ebe6dc;
+    --ink: #161614;
+    --ink-soft: #4a4842;
+    --ink-muted: #7a766d;
+    --rule: #d5cfc2;
+    --rule-strong: #161614;
+    --accent: #c8421b;
+
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --max-w: 880px;
+}
+
+[data-theme="dark"] {
+    --bg: #131311;
+    --bg-hover: #1d1c19;
+    --ink: #ece8df;
+    --ink-soft: #b6b1a6;
+    --ink-muted: #7f7b72;
+    --rule: #2b2925;
+    --rule-strong: #ece8df;
+    --accent: #e0653e;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+a {
+    color: inherit;
+}
+
+/* Layout Container */
+.wrap {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* ==========================================================================
+   Top Bar
+   ========================================================================== */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.site-id {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.site-id:hover {
+    color: var(--accent);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lang-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.lang-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    padding: 2px 4px;
+    transition: color 140ms ease;
+}
+
+.lang-btn:hover {
+    color: var(--ink);
+}
+
+.lang-btn.active {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    font-weight: 600;
+}
+
+.lang-sep {
+    color: var(--rule);
+    user-select: none;
+}
+
+.theme-btn {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 4px 9px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease;
+}
+
+.theme-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   Index Page — Masthead & Directory
+   ========================================================================== */
+.masthead {
+    padding: 72px 0 56px;
+}
+
+.kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+}
+
+.masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7.5vw, 4.75rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+}
+
+.lead {
+    max-width: 60ch;
+    font-size: 1.08rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+}
+
+/* Structured Directory (Links Table) */
+.directory {
+    border-top: 1px solid var(--rule-strong);
+    margin-bottom: 56px;
+}
+
+.dir-row {
+    display: grid;
+    grid-template-columns: 44px minmax(140px, 190px) 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: background-color 140ms ease, padding-left 140ms ease;
+}
+
+a.dir-row:hover,
+.dir-row.interactive:hover {
+    background-color: var(--bg-hover);
+    padding-left: 14px;
+}
+
+.dir-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+.dir-label {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.dir-meta {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dir-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    transition: transform 140ms ease, color 140ms ease;
+}
+
+a.dir-row:hover .dir-arrow,
+.dir-row.interactive:hover .dir-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+}
+
+.inline-action {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.inline-action:hover {
+    color: var(--ink);
+}
+
+/* At-a-glance editorial strip */
+.glance {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 8px 0 64px;
+}
+
+.glance-col h2 {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+}
+
+.glance-col p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+}
+
+.glance-col strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Resume Page — Typeset Editorial CV
+   ========================================================================== */
+.cv-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    padding: 2px 0;
+    transition: color 140ms ease;
+}
+
+.text-link:hover {
+    color: var(--accent);
+}
+
+.cv-header {
+    padding: 28px 0 36px;
+    border-bottom: 2px solid var(--rule-strong);
+}
+
+.cv-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+}
+
+.cv-role {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+}
+
+.cv-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.cv-contacts a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: border-color 140ms ease, color 140ms ease;
+}
+
+.cv-contacts a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Two-column Swiss section grid */
+.cv-section {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.cv-section:last-of-type {
+    border-bottom: 0;
+}
+
+.cv-section-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding-top: 4px;
+}
+
+.cv-summary {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    max-width: 62ch;
+}
+
+/* Experience entries */
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 4px;
+}
+
+.entry-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.entry-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.entry-sub {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+}
+
+.entry-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.entry-bullets li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.62;
+}
+
+.entry-bullets li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--ink-muted);
+}
+
+/* Skills & Certifications plain lists */
+.meta-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.meta-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 14px;
+    align-items: baseline;
+}
+
+.meta-row-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.meta-row-val {
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.plain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plain-list li {
+    font-size: 0.96rem;
+    color: var(--ink);
+}
+
+.plain-list span.muted {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+/* ==========================================================================
+   Footer & Toast
+   ========================================================================== */
+.colophon {
+    border-top: 1px solid var(--rule);
+    padding: 24px 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+}
+
+.colophon-links {
+    display: flex;
+    gap: 18px;
+}
+
+.colophon-links a {
+    text-decoration: none;
+    color: var(--ink-muted);
+}
+
+.colophon-links a:hover {
+    color: var(--accent);
+}
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 720px) {
+    .wrap {
+        padding: 0 20px;
+    }
+
+    .masthead {
+        padding: 48px 0 40px;
+    }
+
+    .dir-row {
+        grid-template-columns: 32px 1fr auto;
+        row-gap: 4px;
+    }
+
+    .dir-meta {
+        grid-column: 2 / 4;
+    }
+
+    .dir-arrow {
+        grid-row: 1;
+        grid-column: 3;
+    }
+
+    .glance {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .cv-section {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 28px 0;
+    }
+
+    .meta-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+/* ==========================================================================
+   Print Styles (Clean Ink-on-Paper Resume)
+   ========================================================================== */
+@media print {
+    @page {
+        margin: 14mm 16mm;
+    }
+
+    body,
+    [data-theme="dark"] {
+        --bg: #ffffff;
+        --ink: #111111;
+        --ink-soft: #333333;
+        --ink-muted: #666666;
+        --rule: #d4d4d4;
+        --rule-strong: #111111;
+        background: #ffffff !important;
+        color: #111111 !important;
+    }
+
+    .topbar,
+    .cv-actions,
+    .colophon,
+    .toast {
+        display: none !important;
+    }
+
+    .wrap {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .cv-header {
+        padding-top: 0;
+        padding-bottom: 18px;
+    }
+
+    .cv-section {
+        grid-template-columns: 145px minmax(0, 1fr);
+        padding: 18px 0;
+        break-inside: avoid;
+    }
+}

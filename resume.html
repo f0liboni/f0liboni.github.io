@@ -3,395 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo - Felipe Oliboni</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><text y=%22.9em%22 font-size=%2280%22 fill=%22%2300ffff%22 font-family=%22monospace%22 font-weight=%22bold%22>>_</text></svg>">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #000;
-            color: #00ffff;
-            font-family: 'Press Start 2P', cursive;
-            image-rendering: pixelated;
-            margin: 0;
-            overflow-x: hidden;
-        }
-
-        #circuit-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.8;
-        }
-
-        .pixel-button {
-            position: relative;
-            display: inline-block;
-            padding: 15px 25px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 4px solid #00ffff;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: #00ffff;
-            font-size: 12px;
-            margin: 10px;
-            z-index: 20;
-        }
-
-        .pixel-button:hover {
-            background: #00ffff;
-            color: #000;
-            box-shadow: 8px 8px 0px #ffffff;
-            transform: translate(-4px, -4px);
-        }
-
-        .back-link {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 10px;
-            color: #ff00ff;
-            text-decoration: none;
-            border-bottom: 2px solid #ff00ff;
-            z-index: 30;
-        }
-
-        .back-link:hover {
-            color: #fff;
-            border-color: #fff;
-        }
-
-        .scanline {
-            width: 100%;
-            height: 100%;
-            z-index: 50;
-            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
-            background-size: 100% 4px;
-            position: fixed;
-            pointer-events: none;
-        }
-
-        .flicker {
-            animation: flicker 0.15s infinite;
-        }
-
-        @keyframes flicker {
-            0% { opacity: 0.98; }
-            50% { opacity: 1; }
-            100% { opacity: 0.99; }
-        }
-
-        .resume-section {
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #00ffff;
-            padding: 20px;
-            margin: 20px 0;
-            width: 100%;
-            max-width: 800px;
-        }
-
-        .section-title {
-            color: #ff00ff;
-            font-size: 14px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .item-title {
-            color: #fff;
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .item-subtitle {
-            font-size: 10px;
-            opacity: 0.8;
-            margin-bottom: 10px;
-        }
-
-        .item-content {
-            font-size: 10px;
-            line-height: 1.6;
-            opacity: 0.9;
-        }
-
-        main {
-            position: relative;
-            z-index: 20;
-        }
-
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        li::before {
-            content: "> ";
-            color: #ff00ff;
-        }
-    </style>
+    <title>Currículo — Felipe Oliboni</title>
+    <meta name="description" content="Currículo de Felipe Oliboni — DevOps, SRE & Infrastructure Analyst.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23161614%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23f4f1ea%22 font-family=%22Georgia,serif%22>F.</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
+    <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
-<body class="flex flex-col items-center justify-start min-h-screen flicker py-20 px-4">
-    <canvas id="circuit-bg"></canvas>
-    <div class="scanline"></div>
+<body data-page="resume">
+    <div class="wrap">
+        <header class="topbar">
+            <a href="index.html" class="site-id">foliboni.dev</a>
 
-    <!-- Link de Contacto e Switcher de Idioma -->
-    <div class="fixed top-[20px] right-[20px] flex flex-col items-end gap-2 z-30">
-        <div class="relative inline-block text-right">
-            <button onclick="toggleContactMenu(event)" class="text-[10px] text-[#ff00ff] border-bottom-2 border-[#ff00ff] tracking-tighter uppercase decoration-none bg-transparent cursor-pointer border-0 p-0 flex items-center gap-1.5 ml-auto" style="border-bottom: 2px solid #ff00ff;" data-i18n="contact">
-                Contact_Me <span id="contact-arrow" class="text-[8px] inline-block transition-transform duration-200">▼</span>
-            </button>
-            <div id="contact-dropdown" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out absolute right-0 mt-2 w-56 z-40 text-left shadow-[4px_4px_0px_#ff00ff]">
-                <div class="border-2 border-[#ff00ff] p-3 flex flex-col gap-2 bg-black/95">
-                    <a href="mailto:foliboni@gmail.com" target="_blank" class="text-[10px] text-[#00ffff] hover:text-white flex items-center gap-2 py-1.5 px-2 hover:bg-[#ff00ff]/20 transition-colors uppercase border-b border-[#ff00ff]/30">
-                        <span class="text-[#ff00ff]">></span> Email
-                    </a>
-                    <a href="https://wa.me/" target="_blank" class="text-[10px] text-[#25D366] hover:text-white flex items-center gap-2 py-1.5 px-2 hover:bg-[#25D366]/20 transition-colors uppercase">
-                        <span class="text-[#25D366]">></span> WhatsApp
-                    </a>
-                </div>
+            <div class="topbar-right">
+                <nav class="lang-nav" aria-label="Language">
+                    <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
+                </nav>
+                <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Escuro</button>
             </div>
+        </header>
+
+        <div class="cv-actions">
+            <a href="index.html" class="text-link">← <span data-i18n="back">Voltar</span></a>
+            <button type="button" onclick="window.print()" class="text-link" data-i18n="print_pdf">Imprimir / PDF</button>
         </div>
-        <div class="flex gap-3 text-[10px] tracking-tighter">
-            <button onclick="setLanguage('pt')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-pt">PT</button>
-            <button onclick="setLanguage('en')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-en">EN</button>
-            <button onclick="setLanguage('it')" class="lang-btn text-[#ff00ff] hover:text-white transition-colors cursor-pointer" id="lang-it">IT</button>
-        </div>
+
+        <main>
+            <section class="cv-header">
+                <h1>Felipe Oliboni</h1>
+                <p class="cv-role">DevOps · SRE · Infrastructure Analyst</p>
+                <div class="cv-contacts">
+                    <a href="mailto:foliboni@gmail.com">foliboni@gmail.com</a>
+                    <a href="https://wa.me/5554999777842" target="_blank" rel="noopener noreferrer">+55 54 99977-7842</a>
+                    <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">github.com/f0liboni</a>
+                    <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">linkedin.com/in/felipeoliboni</a>
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="summary_title">Resumo</h2>
+                <p class="cv-summary" data-i18n="summary_text">
+                    Analista de Infraestrutura focado na cultura DevOps e práticas de SRE. Com base sólida em administração Linux e experiência em ambientes Cloud, atuo no gerenciamento de recursos de infraestrutura. Tenho experiência com a implementação de containers, suporte a fluxos de CI/CD e otimização de custos operacionais.
+                </p>
+            </section>
+
+            <!-- Experience -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="exp_title">Experiência</h2>
+                <div class="entry-list">
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Incentiv</h3>
+                            <span class="entry-date" data-i18n="exp_incentiv_date">Jun. 2022 – Presente</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="exp_incentiv_role">Analista de Infraestrutura (Remoto)</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="exp_incentiv_b1">Monitoramento e manutenção da infraestrutura no Google Cloud Platform.</li>
+                            <li data-i18n="exp_incentiv_b2">Administração de servidores Linux em produção, garantindo estabilidade.</li>
+                            <li data-i18n="exp_incentiv_b3">Auditoria e ajuste de recursos no GCP, reduzindo custos em 75%.</li>
+                            <li data-i18n="exp_incentiv_b4">Implementação de fluxos CI/CD no GitLab.</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">SCA Contabilidade</h3>
+                            <span class="entry-date" data-i18n="exp_sca_date">Fev. 2022 – Jun. 2022</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="exp_sca_role">Analista de Infraestrutura (Florianópolis, SC)</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="exp_sca_b1">Reorganização de políticas de setor, diretórios e permissões.</li>
+                            <li data-i18n="exp_sca_b2">Suporte técnico para infraestrutura local, rede e Active Directory.</li>
+                            <li data-i18n="exp_sca_b3">Resolução de problemas com tempo médio inferior a 30 minutos.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="edu_title">Educação</h2>
+                <div class="entry-list">
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Universidade Cruzeiro do Sul</h3>
+                            <span class="entry-date" data-i18n="edu_cloud_date">Concl. Dez. 2025</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="edu_cloud">CST em Computação em Nuvem</p>
+                    </article>
+
+                    <article>
+                        <div class="entry-head">
+                            <h3 class="entry-title">Universidade Federal de Santa Catarina</h3>
+                            <span class="entry-date" data-i18n="edu_physics_date">Concl. Ago. 2022</span>
+                        </div>
+                        <p class="entry-sub" data-i18n="edu_physics">Bacharelado em Física</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="skills_title">Habilidades</h2>
+                <div class="meta-grid">
+                    <div class="meta-row">
+                        <span class="meta-row-label" data-i18n="skills_tech">Técnicas</span>
+                        <span class="meta-row-val">Google Cloud Platform, AWS, Linux, Kubernetes, Docker, Git, CI/CD, Terraform, Python, SQL, GSuite, n8n.</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-row-label" data-i18n="skills_lang">Idiomas</span>
+                        <span class="meta-row-val" data-i18n="skills_lang_list">Português (Nativo), Inglês (C1), Italiano (B1).</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="cv-section">
+                <h2 class="cv-section-title" data-i18n="cert_title">Certificações</h2>
+                <ul class="plain-list">
+                    <li>Associate Cloud Engineer <span class="muted">Google Cloud (GCP)</span></li>
+                    <li>Certified Cloud Practitioner <span class="muted">Amazon Web Services (AWS)</span></li>
+                    <li>GitHub Foundations <span class="muted">GitHub</span></li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="colophon">
+            <span>Felipe Oliboni · foliboni.dev</span>
+            <div class="colophon-links">
+                <a href="index.html" data-i18n="back">Voltar</a>
+                <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </footer>
     </div>
 
-    <a href="index.html" class="back-link tracking-tighter uppercase" data-i18n="back">
-        < Back
-    </a>
-
-    <main class="text-center w-full max-w-4xl flex flex-col items-center">
-        <h1 class="text-2xl md:text-3xl mb-4 tracking-tighter uppercase">
-            Felipe Oliboni
-        </h1>
-        <p class="text-[10px] mb-12 opacity-80 uppercase tracking-widest">
-            DevOps | SRE | Infrastructure Analyst
-        </p>
-
-        <!-- Resumo -->
-        <section class="resume-section text-left">
-            <h2 class="section-title" data-i18n="summary_title"># Resumo</h2>
-            <p class="item-content" data-i18n="summary_text">
-                Analista de Infraestrutura focado na cultura DevOps e práticas de SRE. Com base sólida em administração Linux e experiência em ambientes Cloud, atuo no gerenciamento de recursos de infraestrutura. Tenho experiência com a implementação de containers, suporte a fluxos de CI/CD e otimização de custos operacionais.
-            </p>
-        </section>
-
-        <!-- Habilidades -->
-        <section class="resume-section text-left">
-            <h2 class="section-title" data-i18n="skills_title"># Habilidades</h2>
-            <div class="mb-4">
-                <h3 class="item-title" data-i18n="skills_tech">Técnicas:</h3>
-                <p class="item-content">Google Cloud Platform, AWS, Linux, Kubernetes, Docker, Git, CI/CD, Terraform, Python, SQL, GSuite, n8n.</p>
-            </div>
-            <div>
-                <h3 class="item-title" data-i18n="skills_lang">Idiomas:</h3>
-                <p class="item-content"><span data-i18n="lang_pt">Português (Nativo)</span>, <span data-i18n="lang_en">Inglês (C1)</span>, <span data-i18n="lang_it">Italiano (B1)</span>.</p>
-            </div>
-        </section>
-
-        <!-- Experiência -->
-        <section class="resume-section text-left">
-            <h2 class="section-title" data-i18n="exp_title"># Experiência</h2>
-            <div class="mb-8">
-                <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
-                    <h3 class="item-title">Incentiv</h3>
-                    <span class="text-[10px] opacity-60" data-i18n="exp_incentiv_date">Jun. 2022 - Presente</span>
-                </div>
-                <p class="item-subtitle" data-i18n="exp_incentiv_role">Analista de Infraestrutura (Remoto)</p>
-                <ul class="item-content">
-                    <li data-i18n="exp_incentiv_b1">Monitoramento e manutenção da infraestrutura no Google Cloud Platform.</li>
-                    <li data-i18n="exp_incentiv_b2">Administração de servidores Linux em produção, garantindo estabilidade.</li>
-                    <li data-i18n="exp_incentiv_b3">Auditoria e ajuste de recursos no GCP, reduzindo custos em 75%.</li>
-                    <li data-i18n="exp_incentiv_b4">Implementação de fluxos CI/CD no GitLab.</li>
-                </ul>
-            </div>
-            <div>
-                <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
-                    <h3 class="item-title">SCA Contabilidade</h3>
-                    <span class="text-[10px] opacity-60" data-i18n="exp_sca_date">Fev. 2022 - Jun. 2022</span>
-                </div>
-                <p class="item-subtitle" data-i18n="exp_sca_role">Analista de Infraestrutura (Florianópolis, SC)</p>
-                <ul class="item-content">
-                    <li data-i18n="exp_sca_b1">Reorganização de políticas de setor, diretórios e permissões.</li>
-                    <li data-i18n="exp_sca_b2">Suporte técnico para infraestrutura local, rede e Active Directory.</li>
-                    <li data-i18n="exp_sca_b3">Resolução de problemas com tempo médio inferior a 30 minutos.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Educação -->
-        <section class="resume-section text-left">
-            <h2 class="section-title" data-i18n="edu_title"># Educação</h2>
-            <div class="mb-4">
-                <h3 class="item-title">Universidade Cruzeiro do Sul</h3>
-                <p class="item-subtitle" data-i18n="edu_cloud">CST em Computação em Nuvem (Concl: Dez. 2025)</p>
-            </div>
-            <div>
-                <h3 class="item-title">Universidade Federal de Santa Catarina</h3>
-                <p class="item-subtitle" data-i18n="edu_physics">Bacharelado em Física (Concl: Ago. 2022)</p>
-            </div>
-        </section>
-
-        <!-- Certificações -->
-        <section class="resume-section text-left">
-            <h2 class="section-title" data-i18n="cert_title"># Certificações</h2>
-            <ul class="item-content">
-                <li>GCP - Associate Cloud Engineer</li>
-                <li>AWS - Certified Cloud Practitioner</li>
-                <li>GitHub - GitHub Foundations</li>
-            </ul>
-        </section>
-
-        <!-- <div class="mt-12">
-            <a href="felipe-oliboni-br.pdf" target="_blank" class="pixel-button uppercase" data-i18n="download_pdf">
-                Download PDF
-            </a>
-        </div> -->
-    </main>
-
     <script src="i18n.js"></script>
-    <script>
-        function toggleContactMenu(event) {
-            if (event) event.stopPropagation();
-            const dropdown = document.getElementById('contact-dropdown');
-            const arrow = document.getElementById('contact-arrow');
-            if (dropdown) {
-                const isExpanded = dropdown.classList.contains('menu-expanded');
-                if (isExpanded) {
-                    dropdown.classList.remove('menu-expanded');
-                    dropdown.style.maxHeight = '0px';
-                    dropdown.style.opacity = '0';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
-                } else {
-                    dropdown.classList.add('menu-expanded');
-                    dropdown.style.maxHeight = '150px';
-                    dropdown.style.opacity = '1';
-                    if (arrow) arrow.style.transform = 'rotate(180deg)';
-                }
-            }
-        }
-
-        document.addEventListener('click', (event) => {
-            const dropdown = document.getElementById('contact-dropdown');
-            const toggleBtn = document.querySelector('[data-i18n="contact"]');
-            const arrow = document.getElementById('contact-arrow');
-            if (dropdown && dropdown.classList.contains('menu-expanded') && !dropdown.contains(event.target) && (!toggleBtn || !toggleBtn.contains(event.target))) {
-                dropdown.classList.remove('menu-expanded');
-                dropdown.style.maxHeight = '0px';
-                dropdown.style.opacity = '0';
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
-            }
-        });
-    </script>
-
-    <script>
-        const canvas = document.getElementById('circuit-bg');
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        const cellSize = 20;
-        const circuits = [];
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Circuit {
-            constructor() {
-                this.reset();
-            }
-
-            reset() {
-                this.x = Math.floor(Math.random() * (width / cellSize)) * cellSize;
-                this.y = Math.floor(Math.random() * (height / cellSize)) * cellSize;
-                this.path = [];
-                this.len = Math.floor(Math.random() * 10) + 5;
-                this.history = [];
-                this.age = 0;
-                this.maxAge = 100 + Math.random() * 100;
-                this.color = Math.random() > 0.5 ? '#00ffff' : '#008888';
-                
-                let cx = this.x;
-                let cy = this.y;
-                
-                for(let i=0; i<this.len; i++) {
-                    this.path.push({x: cx, y: cy});
-                    const dir = Math.floor(Math.random() * 4);
-                    if(dir === 0) cx += cellSize;
-                    else if(dir === 1) cx -= cellSize;
-                    else if(dir === 2) cy += cellSize;
-                    else cy -= cellSize;
-                }
-            }
-
-            draw() {
-                ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                for(let i=0; i<this.path.length - 1; i++) {
-                    ctx.moveTo(this.path[i].x, this.path[i].y);
-                    ctx.lineTo(this.path[i+1].x, this.path[i+1].y);
-                }
-                ctx.stroke();
-
-                const posIndex = Math.floor((this.age / this.maxAge) * (this.path.length - 1));
-                if(posIndex < this.path.length - 1) {
-                    const p1 = this.path[posIndex];
-                    const p2 = this.path[posIndex + 1];
-                    const progress = (this.age / this.maxAge * (this.path.length - 1)) % 1;
-                    
-                    const bx = p1.x + (p2.x - p1.x) * progress;
-                    const by = p1.y + (p2.y - p1.y) * progress;
-                    
-                    ctx.fillStyle = '#fff';
-                    ctx.fillRect(bx - 2, by - 2, 4, 4);
-                }
-            }
-
-            update() {
-                this.age++;
-                if(this.age > this.maxAge) {
-                    this.reset();
-                }
-            }
-        }
-
-        for(let i=0; i<20; i++) {
-            circuits.push(new Circuit());
-        }
-
-        function animate() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
-            ctx.fillRect(0, 0, width, height);
-            
-            ctx.strokeStyle = '#111';
-            ctx.lineWidth = 1;
-            for(let x=0; x<width; x+=cellSize) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-            }
-            for(let y=0; y<height; y+=cellSize) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-            }
-
-            circuits.forEach(c => {
-                c.update();
-                c.draw();
-            });
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-    </script>
 </body>
 </html>
