@@ -9,7 +9,7 @@ Projeto estático em HTML, CSS e JavaScript puro (sem frameworks ou etapa de bui
 ### Páginas
 - **`index.html`** — Apresentação, índice numerado de links e resumo rápido.
 - **`resume.html`** — Currículo completo com experiência, formação, habilidades, certificações e estilo dedicado de impressão (`Imprimir / PDF`).
-- **`projects.html`** — Projetos pessoais (*Planisfero* e *Laboratório On-Premise / Homelab*).
+- **`projects.html`** — Projetos pessoais (*Planisfero*, *Omipods*, *Omarchy Media Strip* e *Laboratório On-Premise / Homelab*).
 
 ### Estrutura
 ```text

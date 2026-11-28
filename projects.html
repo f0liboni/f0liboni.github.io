@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos — Felipe Oliboni</title>
-    <meta name="description" content="Projetos pessoais de Felipe Oliboni: Planisfero (jogo web de geografia) e Laboratório On-Premise com Proxmox VE.">
+    <meta name="description" content="Projetos pessoais de Felipe Oliboni: Planisfero, Omipods, Omarchy Media Strip e Laboratório On-Premise com Proxmox VE.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projetos — Felipe Oliboni">
-    <meta property="og:description" content="Planisfero, laboratório on-premise com Proxmox VE e outros projetos pessoais.">
+    <meta property="og:description" content="Planisfero, Omipods, Omarchy Media Strip e laboratório on-premise com Proxmox VE.">
     <meta property="og:image" content="https://foliboni.dev/og-image.png">
     <meta property="og:url" content="https://foliboni.dev/projects.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projetos — Felipe Oliboni">
-    <meta name="twitter:description" content="Planisfero, laboratório on-premise com Proxmox VE e outros projetos pessoais.">
+    <meta name="twitter:description" content="Planisfero, Omipods, Omarchy Media Strip e laboratório on-premise com Proxmox VE.">
     <meta name="twitter:image" content="https://foliboni.dev/og-image.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23161614%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23f4f1ea%22 font-family=%22Georgia,serif%22>F.</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script src="app.js?v=2"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="app.js?v=3"></script>
     <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
 <body data-page="projects">
@@ -77,8 +77,51 @@
 
                 <article class="project-block">
                     <div class="project-head">
-                        <h2 class="project-title" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</h2>
+                        <h2 class="project-title" data-i18n="omipods_title">Omipods</h2>
                         <span class="dir-num">02</span>
+                    </div>
+                    <p class="project-url">github.com/f0liboni/omipods</p>
+                    <p class="project-desc" data-i18n="omipods_desc">
+                        Plugin para a barra de status do Omarchy que exibe a bateria individual de cada fone (esquerdo e direito) e controle de ANC para fones Redmi/Xiaomi no Linux.
+                    </p>
+                    <ul class="entry-bullets">
+                        <li data-i18n="omipods_b1">Comunicação direta via Bluetooth clássico (RFCOMM) com o protocolo proprietário Xiaomi em Python puro, sem dependências externas.</li>
+                        <li data-i18n="omipods_b2">Percentual de bateria individual (esquerdo/direito) e estado de carregamento em tempo real na barra e no popup.</li>
+                        <li data-i18n="omipods_b3">Alternância de modo de escuta: Desligado, Transparência e Cancelamento de Ruído (ANC).</li>
+                        <li data-i18n="omipods_b4">Widget em QML lendo JSON contínuo do script Python via socket.AF_BLUETOOTH.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/f0liboni/omipods" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
+                            Abrir ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-block">
+                    <div class="project-head">
+                        <h2 class="project-title" data-i18n="omarchy_media_title">Omarchy Media Strip</h2>
+                        <span class="dir-num">03</span>
+                    </div>
+                    <p class="project-url">github.com/f0liboni/omarchy-plugin-media</p>
+                    <p class="project-desc" data-i18n="omarchy_media_desc">
+                        Widget de mídia (now-playing) em QML para a barra do Omarchy 4, exibindo a faixa atual inline com capa do álbum e controles de reprodução.
+                    </p>
+                    <ul class="entry-bullets">
+                        <li data-i18n="omarchy_media_b1">Exibição inline de ícone e "artista — título" na barra, com atalhos de mouse (clique do meio para play/pause, scroll para pular faixa).</li>
+                        <li data-i18n="omarchy_media_b2">Popup com capa do álbum, barra de progresso, seletor de player e controles completos (shuffle, repeat e navegação por teclado).</li>
+                        <li data-i18n="omarchy_media_b3">Menu de aparência no clique direito (largura, capa inline e ícone) e suporte a qualquer player MPRIS (Spotify, mpv, Firefox, VLC).</li>
+                    </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/f0liboni/omarchy-plugin-media" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
+                            Abrir ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-block">
+                    <div class="project-head">
+                        <h2 class="project-title" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</h2>
+                        <span class="dir-num">04</span>
                     </div>
                     <p class="project-url" data-i18n="homelab_meta">Infraestrutura local · Proxmox VE</p>
                     <p class="project-desc" data-i18n="homelab_desc">
@@ -105,6 +148,6 @@
         </footer>
     </div>
 
-    <script src="i18n.js?v=2"></script>
+    <script src="i18n.js?v=3"></script>
 </body>
 </html>
