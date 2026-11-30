@@ -1,46 +1,45 @@
 # foliboni.dev
 
-Site pessoal, currículo e página de projetos de **Felipe Oliboni** — hospedado via GitHub Pages no domínio [foliboni.dev](https://foliboni.dev).
+Personal website, resume, and projects page for **Felipe Oliboni** — hosted on GitHub Pages at [foliboni.dev](https://foliboni.dev).
 
-## Visão geral
+## Overview
 
-Projeto estático em HTML, CSS e JavaScript puro (sem frameworks ou etapa de build), com layout editorial minimalista em tema escuro e internacionalização em **PT**, **EN** e **IT** detectada automaticamente pela localização do visitante.
+Static site built with plain HTML, CSS, and JavaScript (no frameworks or build step), featuring a minimalist dark-only editorial layout and automatic location-based internationalization in **PT**, **EN**, and **IT** (with a manual language switcher).
 
-### Páginas
-- **`index.html`** — Apresentação, índice numerado de links e resumo rápido.
-- **`resume.html`** — Currículo completo com experiência, formação, habilidades, certificações e estilo dedicado de impressão (`Imprimir / PDF`).
-- **`projects.html`** — Projetos pessoais (*Planisfero*, *Omipods*, *Omarchy Media Strip* e *Laboratório On-Premise / Homelab*).
+### Pages
+- **`index.html`** — Intro, numbered link directory, and at-a-glance overview.
+- **`resume.html`** — Full resume covering experience, education, skills, and certifications, with dedicated print styles (`@media print`).
+- **`projects.html`** — Personal projects (*Planisfero*, *Omipods*, *Omarchy Media Strip*, and *On-Premise Lab / Homelab*).
 
-### Estrutura
+### Structure
 ```text
 .
-├── index.html      # Página inicial
-├── resume.html     # Currículo
-├── projects.html   # Projetos pessoais
-├── styles.css      # Sistema visual editorial (tema escuro + @media print)
-├── app.js          # Utilitários (toast e copiar e-mail)
-├── i18n.js         # Traduções PT / EN / IT e detecção de idioma por localização
-├── og-image.png    # Card Open Graph (1200×630)
-└── CNAME           # Domínio customizado (foliboni.dev)
+├── index.html      # Home page
+├── resume.html     # Resume
+├── projects.html   # Personal projects
+├── styles.css      # Editorial dark stylesheet (+ @media print)
+├── app.js          # Utilities (toast notifications and copy email)
+├── i18n.js         # PT / EN / IT translations and location-based language detection
+├── og-image.png    # Open Graph card (1200×630)
+└── CNAME           # Custom domain (foliboni.dev)
 ```
 
-## Rodar localmente
+## Run Locally
 
-Qualquer servidor estático funciona. Por exemplo, com Python:
+Any static file server works. For example, with Python:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Depois basta abrir `http://localhost:8000` no navegador.
+Then open `http://localhost:8000` in your browser.
 
-## Branches
+## Deployment
 
-- **`main`** — Produção (publicada automaticamente pelo GitHub Pages em `foliboni.dev`).
-- **`develop`** — Branch de desenvolvimento e testes antes de subir para `main`.
+Published automatically from `main` via GitHub Pages to [foliboni.dev](https://foliboni.dev).
 
 ## Links
 
-- Site: [foliboni.dev](https://foliboni.dev)
+- Website: [foliboni.dev](https://foliboni.dev)
 - GitHub: [github.com/f0liboni](https://github.com/f0liboni)
 - LinkedIn: [linkedin.com/in/felipeoliboni](https://linkedin.com/in/felipeoliboni)
