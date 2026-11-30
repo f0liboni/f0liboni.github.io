@@ -4,7 +4,7 @@ Site pessoal, currículo e página de projetos de **Felipe Oliboni** — hospeda
 
 ## Visão geral
 
-Projeto estático em HTML, CSS e JavaScript puro (sem frameworks ou etapa de build), com layout editorial minimalista, suporte a tema claro/escuro e internacionalização em **PT**, **EN** e **IT**.
+Projeto estático em HTML, CSS e JavaScript puro (sem frameworks ou etapa de build), com layout editorial minimalista em tema escuro e internacionalização em **PT**, **EN** e **IT** detectada automaticamente pela localização do visitante.
 
 ### Páginas
 - **`index.html`** — Apresentação, índice numerado de links e resumo rápido.
@@ -17,9 +17,9 @@ Projeto estático em HTML, CSS e JavaScript puro (sem frameworks ou etapa de bui
 ├── index.html      # Página inicial
 ├── resume.html     # Currículo
 ├── projects.html   # Projetos pessoais
-├── styles.css      # Sistema visual editorial (claro/escuro + @media print)
-├── app.js          # Alternância de tema e utilitários (copiar e-mail)
-├── i18n.js         # Traduções PT / EN / IT e detecção de idioma
+├── styles.css      # Sistema visual editorial (tema escuro + @media print)
+├── app.js          # Utilitários (toast e copiar e-mail)
+├── i18n.js         # Traduções PT / EN / IT e detecção de idioma por localização
 ├── og-image.png    # Card Open Graph (1200×630)
 └── CNAME           # Domínio customizado (foliboni.dev)
 ```

@@ -6,8 +6,6 @@ const translations = {
         page_title_projects: "Projetos — Felipe Oliboni",
 
         // Nav & Global
-        theme_dark: "Escuro",
-        theme_light: "Claro",
         copy: "copiar",
         email_copied: "E-mail copiado.",
         back: "Voltar",
@@ -134,8 +132,6 @@ const translations = {
         page_title_projects: "Projects — Felipe Oliboni",
 
         // Nav & Global
-        theme_dark: "Dark",
-        theme_light: "Light",
         copy: "copy",
         email_copied: "Email copied.",
         back: "Back",
@@ -262,8 +258,6 @@ const translations = {
         page_title_projects: "Progetti — Felipe Oliboni",
 
         // Nav & Global
-        theme_dark: "Scuro",
-        theme_light: "Chiaro",
         copy: "copia",
         email_copied: "Email copiata.",
         back: "Indietro",
@@ -385,12 +379,93 @@ const translations = {
     }
 };
 
+const PT_COUNTRIES = new Set(['BR', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'MO']);
+const IT_COUNTRIES = new Set(['IT', 'SM', 'VA']);
+
+const PT_TIMEZONES = new Set([
+    'America/Sao_Paulo', 'America/Fortaleza', 'America/Recife', 'America/Araguaina',
+    'America/Maceio', 'America/Bahia', 'America/Belem', 'America/Santarem',
+    'America/Campo_Grande', 'America/Cuiaba', 'America/Porto_Velho', 'America/Boa_Vista',
+    'America/Manaus', 'America/Eirunepe', 'America/Rio_Branco', 'America/Noronha',
+    'Brazil/East', 'Brazil/West', 'Brazil/Acre', 'Brazil/DeNoronha',
+    'Europe/Lisbon', 'Atlantic/Madeira', 'Atlantic/Azores', 'Portugal',
+    'Africa/Luanda', 'Africa/Maputo', 'Atlantic/Cape_Verde', 'Africa/Bissau',
+    'Africa/Sao_Tome', 'Asia/Dili', 'Asia/Macau', 'Asia/Macao'
+]);
+
+const IT_TIMEZONES = new Set([
+    'Europe/Rome', 'Europe/San_Marino', 'Europe/Vatican'
+]);
+
 window.currentLang = 'pt';
+let manualLanguageSelection = false;
+
+function languageFromCountry(countryCode) {
+    if (!countryCode || typeof countryCode !== 'string') return null;
+    const code = countryCode.trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(code)) return null;
+    if (PT_COUNTRIES.has(code)) return 'pt';
+    if (IT_COUNTRIES.has(code)) return 'it';
+    return 'en';
+}
+
+function languageFromTimezone() {
+    try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) {
+            if (PT_TIMEZONES.has(tz)) return 'pt';
+            if (IT_TIMEZONES.has(tz)) return 'it';
+            return 'en';
+        }
+    } catch (_) {}
+    const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (browserLang.startsWith('pt')) return 'pt';
+    if (browserLang.startsWith('it')) return 'it';
+    return 'en';
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 2500) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+        const res = await fetch(url, {
+            signal: controller ? controller.signal : undefined,
+            cache: 'no-store'
+        });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (_) {
+        return null;
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
+async function detectLanguageByLocation() {
+    const providers = [
+        {
+            url: 'https://api.country.is/',
+            extract: (data) => data?.country
+        },
+        {
+            url: 'https://api.ipquery.io/?format=json',
+            extract: (data) => data?.location?.country_code
+        }
+    ];
+
+    for (const provider of providers) {
+        const data = await fetchJsonWithTimeout(provider.url);
+        const lang = languageFromCountry(provider.extract(data));
+        if (lang) return lang;
+    }
+    return null;
+}
 
 function setLanguage(lang) {
     if (!translations[lang]) lang = 'en';
+    manualLanguageSelection = true;
     window.currentLang = lang;
-    localStorage.setItem('selectedLanguage', lang);
+    try { localStorage.setItem('selectedLanguage', lang); } catch (_) {}
     applyLanguage(lang);
 }
 
@@ -422,20 +497,38 @@ function applyLanguage(lang) {
         activeBtn.classList.add('active');
         activeBtn.setAttribute('aria-pressed', 'true');
     }
-
-    if (typeof updateThemeButtonLabel === 'function') {
-        updateThemeButtonLabel();
-    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    let savedLang = localStorage.getItem('selectedLanguage');
-    if (!savedLang || !translations[savedLang]) {
-        const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        if (browserLang.startsWith('pt')) savedLang = 'pt';
-        else if (browserLang.startsWith('it')) savedLang = 'it';
-        else savedLang = 'en';
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('selectedLanguage'); } catch (_) {}
+
+    if (savedLang && translations[savedLang]) {
+        manualLanguageSelection = true;
+        window.currentLang = savedLang;
+        applyLanguage(savedLang);
+        return;
     }
-    window.currentLang = savedLang;
-    applyLanguage(savedLang);
+
+    let cachedLocationLang = null;
+    try { cachedLocationLang = sessionStorage.getItem('detectedLanguage'); } catch (_) {}
+
+    if (cachedLocationLang && translations[cachedLocationLang]) {
+        window.currentLang = cachedLocationLang;
+        applyLanguage(cachedLocationLang);
+        return;
+    }
+
+    const initialLang = languageFromTimezone();
+    window.currentLang = initialLang;
+    applyLanguage(initialLang);
+
+    detectLanguageByLocation().then((detectedLang) => {
+        if (!detectedLang || !translations[detectedLang]) return;
+        try { sessionStorage.setItem('detectedLanguage', detectedLang); } catch (_) {}
+        if (!manualLanguageSelection && detectedLang !== window.currentLang) {
+            window.currentLang = detectedLang;
+            applyLanguage(detectedLang);
+        }
+    });
 });

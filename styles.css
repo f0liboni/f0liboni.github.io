@@ -3,23 +3,8 @@
    ========================================================================== */
 
 :root {
-    --bg: #f4f1ea;
-    --bg-hover: #ebe6dc;
-    --ink: #161614;
-    --ink-soft: #4a4842;
-    --ink-muted: #7a766d;
-    --rule: #d5cfc2;
-    --rule-strong: #161614;
-    --accent: #c8421b;
+    color-scheme: dark;
 
-    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-
-    --max-w: 880px;
-}
-
-[data-theme="dark"] {
     --bg: #131311;
     --bg-hover: #1d1c19;
     --ink: #ece8df;
@@ -28,6 +13,12 @@
     --rule: #2b2925;
     --rule-strong: #ece8df;
     --accent: #e0653e;
+
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --max-w: 880px;
 }
 
 *, *::before, *::after {
@@ -49,7 +40,6 @@ body {
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
 }
 
 ::selection {
@@ -134,24 +124,6 @@ a {
 .lang-sep {
     color: var(--rule);
     user-select: none;
-}
-
-.theme-btn {
-    appearance: none;
-    border: 1px solid var(--rule);
-    background: transparent;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 4px 9px;
-    border-radius: 3px;
-    cursor: pointer;
-    transition: border-color 140ms ease, color 140ms ease;
-}
-
-.theme-btn:hover {
-    border-color: var(--ink);
-    color: var(--ink);
 }
 
 /* ==========================================================================
@@ -719,8 +691,9 @@ a.dir-row:hover .dir-arrow,
         margin: 14mm 16mm;
     }
 
-    body,
-    [data-theme="dark"] {
+    :root,
+    body {
+        color-scheme: light;
         --bg: #ffffff;
         --ink: #111111;
         --ink-soft: #333333;

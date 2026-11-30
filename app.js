@@ -1,32 +1,6 @@
 /* ==========================================================================
-   Minimal Utilities: Theme Toggle & Copy Email
+   Minimal Utilities: Toast & Copy Email
    ========================================================================== */
-
-function getCurrentTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-}
-
-function updateThemeButtonLabel() {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    const lang = window.currentLang || 'pt';
-    const dict = (typeof translations !== 'undefined' && translations[lang]) ? translations[lang] : { theme_dark: 'Dark', theme_light: 'Light' };
-    btn.textContent = getCurrentTheme() === 'dark' ? dict.theme_light : dict.theme_dark;
-}
-
-function toggleTheme() {
-    const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateThemeButtonLabel();
-}
-
-(function initTheme() {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-    }
-})();
 
 let toastTimer = null;
 function showToast(message) {
@@ -73,5 +47,3 @@ function copyEmail(event) {
         fallbackCopy();
     }
 }
-
-document.addEventListener('DOMContentLoaded', updateThemeButtonLabel);
