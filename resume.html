@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -42,31 +42,27 @@
         ]
     }
     </script>
-    <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
 </head>
 <body data-page="resume">
     <div class="wrap">
         <header class="topbar">
             <a href="index.html" class="site-id">f0liboni.github.io</a>
-
-            <div class="topbar-right">
-                <nav class="lang-nav" aria-label="Language">
-                    <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
-                    <span class="lang-sep" aria-hidden="true">/</span>
-                    <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
-                    <span class="lang-sep" aria-hidden="true">/</span>
-                    <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
-                </nav>
-            </div>
+            <nav class="site-nav" aria-label="Site">
+                <a href="resume.html" data-i18n="resume" aria-current="page">Currículo</a>
+                <a href="projects.html" data-i18n="projects">Projetos</a>
+            </nav>
+            <nav class="lang-nav" aria-label="Language">
+                <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
+            </nav>
         </header>
-
-        <div class="cv-actions">
-            <a href="index.html" class="text-link">← <span data-i18n="back">Voltar</span></a>
-        </div>
 
         <main class="cv">
             <header class="cv-header">
-                <h1>Felipe Oliboni</h1>
+                <h1 class="title-mark">Felipe Oliboni</h1>
                 <p class="cv-role" data-i18n="cv_role">Analista de Infraestrutura &amp; Cloud</p>
                 <p class="cv-focus">DevOps · CI/CD · Google Cloud · Docker · <span data-i18n="cv_focus_ai">IA aplicada</span></p>
 
@@ -305,7 +301,7 @@
                 <div>
                     <ul class="mini-projects">
                         <li class="mini-project">
-                            <h3 class="mini-project-title"><a href="projects.html" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</a></h3>
+                            <h3 class="mini-project-title"><a href="projects.html#homelab" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</a></h3>
                             <p class="mini-project-desc" data-i18n="homelab_desc">Ambiente de virtualização com Proxmox VE para gerenciar múltiplas instâncias Linux e containers.</p>
                             <p class="mini-project-stack">Proxmox VE · LXC · Docker · Nginx</p>
                         </li>
@@ -328,14 +324,13 @@
         <footer class="colophon">
             <span>Felipe Oliboni · f0liboni.github.io</span>
             <div class="colophon-links">
-                <a href="index.html" data-i18n="back">Voltar</a>
-                <a href="projects.html" data-i18n="projects">Projetos</a>
                 <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:foliboni@gmail.com" data-i18n="dir_email">E-mail</a>
             </div>
         </footer>
     </div>
 
-    <script src="i18n.js?v=7"></script>
+    <script src="i18n.js?v=8"></script>
 </body>
 </html>

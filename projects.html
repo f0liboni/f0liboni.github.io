@@ -7,7 +7,9 @@
     <meta name="theme-color" content="#131311">
     <title>Projetos — Felipe Oliboni</title>
     <meta name="description" content="Projetos pessoais de Felipe Oliboni: Planisfero, Omipods, Omarchy Media Strip e Laboratório On-Premise com Proxmox VE.">
+    <link rel="canonical" href="https://f0liboni.github.io/projects.html">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="Projetos — Felipe Oliboni">
     <meta property="og:description" content="Planisfero, Omipods, Omarchy Media Strip e laboratório on-premise com Proxmox VE.">
     <meta property="og:image" content="https://f0liboni.github.io/og-image.png">
@@ -20,120 +22,105 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=5">
-    <script src="app.js?v=5"></script>
-    <script defer src="http://metrics.kristeaches.me/script.js" data-website-id="2e36cc6b-2030-424e-aa67-ae948dc48e2e"></script>
+    <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body data-page="projects">
     <div class="wrap">
         <header class="topbar">
             <a href="index.html" class="site-id">f0liboni.github.io</a>
-
-            <div class="topbar-right">
-                <nav class="lang-nav" aria-label="Language">
-                    <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
-                    <span class="lang-sep">/</span>
-                    <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
-                    <span class="lang-sep">/</span>
-                    <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
-                </nav>
-            </div>
+            <nav class="site-nav" aria-label="Site">
+                <a href="resume.html" data-i18n="resume">Currículo</a>
+                <a href="projects.html" data-i18n="projects" aria-current="page">Projetos</a>
+            </nav>
+            <nav class="lang-nav" aria-label="Language">
+                <button type="button" onclick="setLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" onclick="setLanguage('it')" class="lang-btn" id="lang-it">IT</button>
+            </nav>
         </header>
-
-        <div class="cv-actions">
-            <a href="index.html" class="text-link">← <span data-i18n="back">Voltar</span></a>
-        </div>
 
         <main>
             <section class="projects-header">
-                <h1 data-i18n="projects_heading">Projetos</h1>
-                <p class="projects-sub" data-i18n="projects_sub">
-                    Aplicações web e ambiente de infraestrutura pessoal mantidos fora do expediente.
-                </p>
+                <h1 class="title-mark" data-i18n="projects_heading">Projetos</h1>
+                <p class="projects-sub" data-i18n="projects_sub">Aplicações web e ambiente de infraestrutura pessoal mantidos fora do expediente.</p>
             </section>
 
             <section class="project-list" aria-label="Projects">
-                <article class="project-block">
-                    <div class="project-head">
+                <article class="project-block" id="planisfero">
+                    <div class="project-aside">
+                        <span class="project-num" aria-hidden="true">01</span>
+                        <a href="planisfero/" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">Abrir ↗</a>
+                    </div>
+                    <div class="project-main">
                         <h2 class="project-title" data-i18n="planisfero_title">Planisfero</h2>
-                        <span class="dir-num">01</span>
-                    </div>
-                    <p class="project-url">f0liboni.github.io/planisfero</p>
-                    <p class="project-desc" data-i18n="planisfero_desc">
-                        Jogo web de geografia em que aparece uma bandeira, uma capital ou o nome de um país e é preciso clicar no lugar certo do mapa-múndi.
-                    </p>
-                    <ul class="entry-bullets">
-                        <li data-i18n="planisfero_b1">197 países soberanos + 38 territórios opcionais (235 no total).</li>
-                        <li data-i18n="planisfero_b2">3 modos de jogo (Bandeiras, Capitais e Países), com filtros por região.</li>
-                        <li data-i18n="planisfero_b3">Regras de 1 chance, 3 chances ou ilimitadas, revisão dos erros e pins para microestados.</li>
-                        <li data-i18n="planisfero_b4">Disponível em PT, EN, ES e IT, com detecção automática de idioma e progresso salvo no navegador.</li>
-                        <li data-i18n="planisfero_b5">Mapa construído com d3-geo e dados Natural Earth.</li>
-                    </ul>
-                    <div class="project-footer">
-                        <a href="planisfero/" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
-                            Abrir ↗
-                        </a>
+                        <p class="project-url">f0liboni.github.io/planisfero</p>
+                        <p class="project-desc" data-i18n="planisfero_desc">Jogo web de geografia em que aparece uma bandeira, uma capital ou o nome de um país e é preciso clicar no lugar certo do mapa-múndi.</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="planisfero_b1">197 países soberanos + 38 territórios opcionais (235 no total).</li>
+                            <li data-i18n="planisfero_b2">3 modos de jogo (Bandeiras, Capitais e Países), com filtros por região.</li>
+                            <li data-i18n="planisfero_b3">Regras de 1 chance, 3 chances ou ilimitadas, revisão dos erros e pins para microestados.</li>
+                            <li data-i18n="planisfero_b4">Disponível em PT, EN, ES e IT, com detecção automática de idioma e progresso salvo no navegador.</li>
+                            <li data-i18n="planisfero_b5">Mapa construído com d3-geo e dados Natural Earth.</li>
+                        </ul>
+                        <p class="project-stack">JavaScript · d3-geo · Natural Earth</p>
                     </div>
                 </article>
 
-                <article class="project-block">
-                    <div class="project-head">
+                <article class="project-block" id="omipods">
+                    <div class="project-aside">
+                        <span class="project-num" aria-hidden="true">02</span>
+                        <a href="https://github.com/f0liboni/omipods" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">Abrir ↗</a>
+                    </div>
+                    <div class="project-main">
                         <h2 class="project-title" data-i18n="omipods_title">Omipods</h2>
-                        <span class="dir-num">02</span>
-                    </div>
-                    <p class="project-url">github.com/f0liboni/omipods</p>
-                    <p class="project-desc" data-i18n="omipods_desc">
-                        Plugin para a barra de status do Omarchy que exibe a bateria individual de cada fone (esquerdo e direito) e controle de ANC para fones Redmi/Xiaomi no Linux.
-                    </p>
-                    <ul class="entry-bullets">
-                        <li data-i18n="omipods_b1">Comunicação direta via Bluetooth clássico (RFCOMM) com o protocolo proprietário Xiaomi em Python puro, sem dependências externas.</li>
-                        <li data-i18n="omipods_b2">Percentual de bateria individual (esquerdo/direito) e estado de carregamento em tempo real na barra e no popup.</li>
-                        <li data-i18n="omipods_b3">Alternância de modo de escuta: Desligado, Transparência e Cancelamento de Ruído (ANC).</li>
-                        <li data-i18n="omipods_b4">Widget em QML lendo JSON contínuo do script Python via socket.AF_BLUETOOTH.</li>
-                    </ul>
-                    <div class="project-footer">
-                        <a href="https://github.com/f0liboni/omipods" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
-                            Abrir ↗
-                        </a>
+                        <p class="project-url">github.com/f0liboni/omipods</p>
+                        <p class="project-desc" data-i18n="omipods_desc">Plugin para a barra de status do Omarchy que exibe a bateria individual de cada fone (esquerdo e direito) e controle de ANC para fones Redmi/Xiaomi no Linux.</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="omipods_b1">Comunicação direta via Bluetooth clássico (RFCOMM) com o protocolo proprietário Xiaomi em Python puro, sem dependências externas.</li>
+                            <li data-i18n="omipods_b2">Percentual de bateria individual (esquerdo/direito) e estado de carregamento em tempo real na barra e no popup.</li>
+                            <li data-i18n="omipods_b3">Alternância de modo de escuta: Desligado, Transparência e Cancelamento de Ruído (ANC).</li>
+                            <li data-i18n="omipods_b4">Widget em QML lendo JSON contínuo do script Python via socket.AF_BLUETOOTH.</li>
+                        </ul>
+                        <p class="project-stack">Python · Bluetooth RFCOMM · QML</p>
                     </div>
                 </article>
 
-                <article class="project-block">
-                    <div class="project-head">
+                <article class="project-block" id="omarchy-media-strip">
+                    <div class="project-aside">
+                        <span class="project-num" aria-hidden="true">03</span>
+                        <a href="https://github.com/f0liboni/omarchy-plugin-media" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">Abrir ↗</a>
+                    </div>
+                    <div class="project-main">
                         <h2 class="project-title" data-i18n="omarchy_media_title">Omarchy Media Strip</h2>
-                        <span class="dir-num">03</span>
-                    </div>
-                    <p class="project-url">github.com/f0liboni/omarchy-plugin-media</p>
-                    <p class="project-desc" data-i18n="omarchy_media_desc">
-                        Widget de mídia (now-playing) em QML para a barra do Omarchy 4, exibindo a faixa atual inline com capa do álbum e controles de reprodução.
-                    </p>
-                    <ul class="entry-bullets">
-                        <li data-i18n="omarchy_media_b1">Exibição inline de ícone e "artista — título" na barra, com atalhos de mouse (clique do meio para play/pause, scroll para pular faixa).</li>
-                        <li data-i18n="omarchy_media_b2">Popup com capa do álbum, barra de progresso, seletor de player e controles completos (shuffle, repeat e navegação por teclado).</li>
-                        <li data-i18n="omarchy_media_b3">Menu de aparência no clique direito (largura, capa inline e ícone) e suporte a qualquer player MPRIS (Spotify, mpv, Firefox, VLC).</li>
-                    </ul>
-                    <div class="project-footer">
-                        <a href="https://github.com/f0liboni/omarchy-plugin-media" target="_blank" rel="noopener noreferrer" class="project-open-link" data-i18n="project_open">
-                            Abrir ↗
-                        </a>
+                        <p class="project-url">github.com/f0liboni/omarchy-plugin-media</p>
+                        <p class="project-desc" data-i18n="omarchy_media_desc">Widget de mídia (now-playing) em QML para a barra do Omarchy 4, exibindo a faixa atual inline com capa do álbum e controles de reprodução.</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="omarchy_media_b1">Exibição inline de ícone e "artista — título" na barra, com atalhos de mouse (clique do meio para play/pause, scroll para pular faixa).</li>
+                            <li data-i18n="omarchy_media_b2">Popup com capa do álbum, barra de progresso, seletor de player e controles completos (shuffle, repeat e navegação por teclado).</li>
+                            <li data-i18n="omarchy_media_b3">Menu de aparência no clique direito (largura, capa inline e ícone) e suporte a qualquer player MPRIS (Spotify, mpv, Firefox, VLC).</li>
+                        </ul>
+                        <p class="project-stack">QML · MPRIS · Omarchy</p>
                     </div>
                 </article>
 
-                <article class="project-block">
-                    <div class="project-head">
-                        <h2 class="project-title" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</h2>
-                        <span class="dir-num">04</span>
+                <article class="project-block" id="homelab">
+                    <div class="project-aside">
+                        <span class="project-num" aria-hidden="true">04</span>
                     </div>
-                    <p class="project-url" data-i18n="homelab_meta">Infraestrutura local · Proxmox VE</p>
-                    <p class="project-desc" data-i18n="homelab_desc">
-                        Ambiente de virtualização com Proxmox VE para gerenciar múltiplas instâncias Linux e containers.
-                    </p>
-                    <ul class="entry-bullets">
-                        <li data-i18n="homelab_b1">Serviços em LXC e Docker, incluindo aplicações reais como WordPress.</li>
-                        <li data-i18n="homelab_b2">Proxy reverso com Nginx.</li>
-                        <li data-i18n="homelab_b3">Configuração de autenticação de bancos de dados.</li>
-                        <li data-i18n="homelab_b4">Políticas de backup para serviços críticos auto-hospedados.</li>
-                    </ul>
+                    <div class="project-main">
+                        <h2 class="project-title" data-i18n="homelab_title">Laboratório On-Premise (Homelab)</h2>
+                        <p class="project-url" data-i18n="homelab_meta">Infraestrutura local · Proxmox VE</p>
+                        <p class="project-desc" data-i18n="homelab_desc">Ambiente de virtualização com Proxmox VE para gerenciar múltiplas instâncias Linux e containers.</p>
+                        <ul class="entry-bullets">
+                            <li data-i18n="homelab_b1">Serviços em LXC e Docker, incluindo aplicações reais como WordPress.</li>
+                            <li data-i18n="homelab_b2">Proxy reverso com Nginx.</li>
+                            <li data-i18n="homelab_b3">Configuração de autenticação de bancos de dados.</li>
+                            <li data-i18n="homelab_b4">Políticas de backup para serviços críticos auto-hospedados.</li>
+                        </ul>
+                        <p class="project-stack">Proxmox VE · LXC · Docker · Nginx</p>
+                    </div>
                 </article>
             </section>
         </main>
@@ -141,14 +128,13 @@
         <footer class="colophon">
             <span>Felipe Oliboni · f0liboni.github.io</span>
             <div class="colophon-links">
-                <a href="index.html" data-i18n="back">Voltar</a>
-                <a href="resume.html" data-i18n="resume">Currículo</a>
                 <a href="https://github.com/f0liboni" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/felipeoliboni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:foliboni@gmail.com" data-i18n="dir_email">E-mail</a>
             </div>
         </footer>
     </div>
 
-    <script src="i18n.js?v=7"></script>
+    <script src="i18n.js?v=8"></script>
 </body>
 </html>

@@ -8,14 +8,12 @@ const translations = {
         // Nav & Global
         copy: "copiar",
         email_copied: "E-mail copiado.",
-        back: "Voltar",
         resume: "Currículo",
         projects: "Projetos",
-        nav_lang_label: "Idioma",
 
         // Index
-        kicker: "Analista de Infraestrutura & Cloud | DevOps | CI/CD, GCP & Docker",
-        lead: "Analista de Infraestrutura & Cloud com foco em DevOps, automação e IA aplicada. Há mais de 4 anos sustento a infraestrutura de uma plataforma de impacto social em Google Cloud: CI/CD com GitHub Actions, administração Linux, otimização de custos e governança de acessos e segurança. Também construo automações que tiram trabalho manual das equipes: workflows em n8n, integrações com APIs de LLM (Claude) e sistemas internos em Notion e Google Workspace.",
+        lead_title: "Analista de Infraestrutura & Cloud com foco em DevOps, automação e IA aplicada.",
+        lead: "Há mais de 4 anos sustento a infraestrutura de uma plataforma de impacto social em Google Cloud: CI/CD com GitHub Actions, administração Linux, otimização de custos e governança de acessos e segurança. Também construo automações que tiram trabalho manual das equipes: workflows em n8n, integrações com APIs de LLM (Claude) e sistemas internos em Notion e Google Workspace.",
         dir_resume: "Currículo",
         dir_resume_meta: "Experiência, formação e certificações",
         dir_email: "E-mail",
@@ -140,14 +138,12 @@ const translations = {
         // Nav & Global
         copy: "copy",
         email_copied: "Email copied.",
-        back: "Back",
         resume: "Resume",
         projects: "Projects",
-        nav_lang_label: "Language",
 
         // Index
-        kicker: "Infrastructure & Cloud Analyst | DevOps | CI/CD, GCP & Docker",
-        lead: "Infrastructure & Cloud Analyst focused on DevOps, automation and applied AI. For over 4 years I have run the infrastructure of a social impact platform on Google Cloud: CI/CD with GitHub Actions, Linux administration, cost optimization, and access and security governance. I also build automations that remove manual work from teams: n8n workflows, LLM API integrations (Claude) and internal systems on Notion and Google Workspace.",
+        lead_title: "Infrastructure & Cloud Analyst focused on DevOps, automation and applied AI.",
+        lead: "For over 4 years I have run the infrastructure of a social impact platform on Google Cloud: CI/CD with GitHub Actions, Linux administration, cost optimization, and access and security governance. I also build automations that remove manual work from teams: n8n workflows, LLM API integrations (Claude) and internal systems on Notion and Google Workspace.",
         dir_resume: "Resume",
         dir_resume_meta: "Experience, education, and certifications",
         dir_email: "Email",
@@ -272,14 +268,12 @@ const translations = {
         // Nav & Global
         copy: "copia",
         email_copied: "Email copiata.",
-        back: "Indietro",
         resume: "Curriculum",
         projects: "Progetti",
-        nav_lang_label: "Lingua",
 
         // Index
-        kicker: "Analista Infrastrutture & Cloud | DevOps | CI/CD, GCP & Docker",
-        lead: "Analista Infrastrutture & Cloud con focus su DevOps, automazione e IA applicata. Da oltre 4 anni gestisco l'infrastruttura di una piattaforma a impatto sociale su Google Cloud: CI/CD con GitHub Actions, amministrazione Linux, ottimizzazione dei costi e governance di accessi e sicurezza. Realizzo anche automazioni che eliminano il lavoro manuale dei team: workflow in n8n, integrazioni con API di LLM (Claude) e sistemi interni su Notion e Google Workspace.",
+        lead_title: "Analista Infrastrutture & Cloud con focus su DevOps, automazione e IA applicata.",
+        lead: "Da oltre 4 anni gestisco l'infrastruttura di una piattaforma a impatto sociale su Google Cloud: CI/CD con GitHub Actions, amministrazione Linux, ottimizzazione dei costi e governance di accessi e sicurezza. Realizzo anche automazioni che eliminano il lavoro manuale dei team: workflow in n8n, integrazioni con API di LLM (Claude) e sistemi interni su Notion e Google Workspace.",
         dir_resume: "Curriculum",
         dir_resume_meta: "Esperienza, istruzione e certificazioni",
         dir_email: "Email",
