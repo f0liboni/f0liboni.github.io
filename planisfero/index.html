@@ -1,16 +1,832 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planisfero</title>
-    <meta http-equiv="refresh" content="0; url=https://planisfero.foliboni.workers.dev/">
-    <link rel="canonical" href="https://planisfero.foliboni.workers.dev/">
-    <meta name="robots" content="noindex">
-    <script>location.replace("https://planisfero.foliboni.workers.dev/" + location.search + location.hash);</script>
-    <style>body{background:#131311;color:#e8e6e1;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:inherit}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://metrics.kristeaches.me; style-src 'self'; img-src 'self'; connect-src 'self' https://metrics.kristeaches.me; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  />
+  <title>Planisfero</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="js/main.js" />
+  <link rel="modulepreload" href="js/constants.js" />
+  <link rel="modulepreload" href="js/i18n.js" />
+  <link rel="modulepreload" href="js/engine.js" />
+  <link rel="modulepreload" href="js/map.js" />
+  <link rel="modulepreload" href="js/audio.js" />
+  <script defer src="vendor/d3-array.min.js"></script>
+  <script defer src="vendor/d3-geo.min.js"></script>
+  <script defer src="vendor/topojson-client.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script defer src="https://metrics.kristeaches.me/script.js" data-website-id="5f32d10f-fa29-42e0-bfe6-72e46312e9d9" data-domains="f0liboni.github.io"></script>
 </head>
 <body>
-    <p>Abrindo o <a href="https://planisfero.foliboni.workers.dev/">Planisfero</a>…</p>
+  <div id="app" class="app menu-open">
+    <main class="map-stage" id="map-stage" aria-label="Mapa-múndi interativo" data-i18n-aria="mapStageAria">
+      <canvas id="world-map" role="img" aria-label="Mapa-múndi político com países separados" data-i18n-aria="mapCanvasAria"></canvas>
+
+      <div id="map-tooltip" class="map-tooltip" hidden></div>
+
+      <div id="feedback-toast" class="feedback-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <div class="start-overlay" id="start-overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="start-card start-card-modes" id="menu-step-mode" tabindex="-1">
+        <div class="start-header">
+          <div class="start-brand">
+            <div class="brand-mark brand-mark-lg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="start-title" id="menu-title">Planisfero</h1>
+              <p class="start-subtitle" data-i18n="startSubtitle">How much of the map do you know by heart?</p>
+            </div>
+          </div>
+
+          <div class="lang-dropdown">
+            <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i18n-aria="langGroupAria">
+              <img class="lang-flag" src="assets/flags/us.svg" alt="" width="20" height="14" />
+              <span class="lang-code">EN</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="lang-menu" role="listbox" aria-label="Language" data-i18n-aria="langGroupAria" hidden>
+              <button type="button" class="lang-option" role="option" aria-selected="true" data-lang="en">
+                <img class="lang-flag" src="assets/flags/us.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">English</span>
+                <span class="lang-option-code">EN</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="pt">
+                <img class="lang-flag" src="assets/flags/br.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Português</span>
+                <span class="lang-option-code">PT</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es">
+                <img class="lang-flag" src="assets/flags/es.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Español</span>
+                <span class="lang-option-code">ES</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="it">
+                <img class="lang-flag" src="assets/flags/it.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Italiano</span>
+                <span class="lang-option-code">IT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-body start-body-modes">
+          <div class="mode-list" id="menu-mode-grid" aria-label="Game modes" data-i18n-aria="modesAria">
+            <button type="button" class="mode-row" data-mode="flags">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                  <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="modeFlagsName">Flags</span>
+                <span class="mode-desc" data-i18n="modeFlagsDesc">A flag appears, you click the country.</span>
+              </span>
+              <span class="mode-row-end">
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row" data-mode="capitals">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l7-4 7 4v14" />
+                  <path d="M9 21v-6h6v6" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="modeCapitalsName">Capitals</span>
+                <span class="mode-desc" data-i18n="modeCapitalsDesc">A capital appears, you find the country.</span>
+              </span>
+              <span class="mode-row-end">
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row" data-mode="countries">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="modeCountriesName">Countries</span>
+                <span class="mode-desc" data-i18n="modeCountriesDesc">Just the country name. The rest is up to you.</span>
+              </span>
+              <span class="mode-row-end">
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row mode-row-study" id="btn-start-study">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="modeStudyName">Study mode</span>
+                <span class="mode-desc" data-i18n="modeStudyDesc">Practice the countries and territories you miss the most.</span>
+              </span>
+              <span class="mode-row-end">
+                <span class="mode-row-badge" id="study-weak-badge">0</span>
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row mode-row-explore" id="btn-start-explore">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="modeExploreName">Explore Atlas</span>
+                <span class="mode-desc" data-i18n="modeExploreDesc">Browse the map freely and click any country to study.</span>
+              </span>
+              <span class="mode-row-end">
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-footer start-footer-resume" id="mode-resume-footer" hidden>
+          <span class="resume-label" data-i18n="resumeLabel">Tem uma partida pela metade</span>
+          <button type="button" class="btn btn-subtle btn-lg" id="btn-resume-saved">
+            Continuar
+          </button>
+        </div>
+      </div>
+
+      <div class="start-card start-card-modes" id="menu-step-filter" tabindex="-1" hidden>
+        <div class="start-header">
+          <div class="start-brand">
+            <button type="button" class="icon-btn back-icon-btn" id="btn-back-filter" title="Voltar" aria-label="Voltar" data-i18n-title="backTitle" data-i18n-aria="backTitle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+            <div>
+              <h2 class="start-title" id="filter-mode-title">Bandeiras</h2>
+              <p class="start-subtitle" data-i18n="filterStepSubtitle">Escolha o que entra na partida</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-body start-body-modes">
+          <div class="mode-list" id="menu-filter-list">
+            <button type="button" class="mode-row" data-filter="countries">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <line x1="2.5" y1="12" x2="21.5" y2="12" />
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="subCountries">Países</span>
+                <span class="mode-desc" data-i18n="subCountriesDesc">Apenas os 197 países soberanos.</span>
+              </span>
+              <span class="mode-row-end">
+                <span class="mode-row-badge">197</span>
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row" data-filter="territories">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="subTerritories">Territórios</span>
+                <span class="mode-desc" data-i18n="subTerritoriesDesc">Apenas os 38 territórios (Groenlândia, Porto Rico, Hong Kong…).</span>
+              </span>
+              <span class="mode-row-end">
+                <span class="mode-row-badge">38</span>
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-row" data-filter="all">
+              <span class="mode-icon mode-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+              </span>
+              <span class="mode-row-copy">
+                <span class="mode-name" data-i18n="subAll">Países + Territórios</span>
+                <span class="mode-desc" data-i18n="subAllDesc">Todos os 235 lugares do mapa juntos.</span>
+              </span>
+              <span class="mode-row-end">
+                <span class="mode-row-badge">235</span>
+                <svg class="mode-row-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button type="button" class="btn btn-subtle btn-lg" id="btn-back-filter-footer" data-i18n="backFooter">
+            ← Voltar
+          </button>
+        </div>
+      </div>
+
+      <div class="start-card" id="menu-step-settings" tabindex="-1" hidden>
+        <div class="start-header">
+          <div class="start-brand">
+            <button type="button" class="icon-btn back-icon-btn" id="btn-back-modes" title="Voltar" aria-label="Voltar" data-i18n-title="backTitle" data-i18n-aria="backTitle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+            <div>
+              <div class="settings-title-row">
+                <h2 class="start-title" id="settings-mode-title">Bandeiras</h2>
+                <span class="section-badge" id="menu-count-badge">197 bandeiras</span>
+              </div>
+              <p class="start-subtitle" id="settings-mode-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="lang-dropdown">
+            <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i18n-aria="langGroupAria">
+              <img class="lang-flag" src="assets/flags/us.svg" alt="" width="20" height="14" />
+              <span class="lang-code">EN</span>
+              <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="lang-menu" role="listbox" aria-label="Language" data-i18n-aria="langGroupAria" hidden>
+              <button type="button" class="lang-option" role="option" aria-selected="true" data-lang="en">
+                <img class="lang-flag" src="assets/flags/us.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">English</span>
+                <span class="lang-option-code">EN</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="pt">
+                <img class="lang-flag" src="assets/flags/br.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Português</span>
+                <span class="lang-option-code">PT</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es">
+                <img class="lang-flag" src="assets/flags/es.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Español</span>
+                <span class="lang-option-code">ES</span>
+              </button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="it">
+                <img class="lang-flag" src="assets/flags/it.svg" alt="" width="20" height="14" />
+                <span class="lang-option-label">Italiano</span>
+                <span class="lang-option-code">IT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-body">
+          <div class="menu-section" id="menu-section-quiz-type" hidden>
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionQuizType">Tipo de quiz</span>
+            </div>
+            <div class="segmented" id="menu-quiz-type-group" role="radiogroup" aria-label="Tipo de quiz" data-i18n-aria="sectionQuizType">
+              <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-quiz-mode="flags" data-i18n="modeFlagsName">Bandeiras</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-quiz-mode="capitals" data-i18n="modeCapitalsName">Capitais</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-quiz-mode="countries" data-i18n="modeCountriesName">Países</button>
+            </div>
+          </div>
+
+          <div class="menu-section" id="menu-section-study-scope" hidden>
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionStudyScope">O que estudar</span>
+            </div>
+            <div class="segmented" id="menu-study-scope-group" role="radiogroup" aria-label="O que estudar" data-i18n-aria="sectionStudyScope">
+              <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-study-filter="all" data-i18n="subAll">Países + Territórios</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-study-filter="countries" data-i18n="subCountries">Países</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-study-filter="territories" data-i18n="subTerritories">Territórios</button>
+            </div>
+          </div>
+
+          <div class="menu-section" id="menu-section-weak-spots" hidden>
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionWeakSpots">Mais errados</span>
+              <button type="button" class="link-btn" id="btn-clear-stats" data-i18n="btnClearStats">Limpar histórico</button>
+            </div>
+            <div class="weak-spots-list" id="weak-spots-list"></div>
+          </div>
+
+          <div class="menu-section" id="menu-section-region">
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionRegion">Região</span>
+            </div>
+            <div class="scope-chips" id="menu-scope-chips" role="radiogroup" aria-label="Região" data-i18n-aria="sectionRegion">
+              <button type="button" class="scope-chip active" role="radio" aria-checked="true" data-scope="all" data-i18n-scope="all">Planeta inteiro</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="América do Sul" data-i18n-scope="América do Sul">América do Sul</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="América do Norte" data-i18n-scope="América do Norte">América do Norte</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="América Central" data-i18n-scope="América Central">América Central</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="Caribe" data-i18n-scope="Caribe">Caribe</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="Europa" data-i18n-scope="Europa">Europa</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="África" data-i18n-scope="África">África</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="Ásia" data-i18n-scope="Ásia">Ásia</button>
+              <button type="button" class="scope-chip" role="radio" aria-checked="false" data-scope="Oceania" data-i18n-scope="Oceania">Oceania</button>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionAttempts">Chances por país</span>
+            </div>
+            <div class="segmented" id="menu-attempts-group" role="radiogroup" aria-label="Chances por país" data-i18n-aria="sectionAttempts">
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-attempts="1" data-i18n="attempts1">1 chance</button>
+              <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-attempts="3" data-i18n="attempts3">3 chances</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-attempts="0" data-i18n="attempts0">Sem limite</button>
+            </div>
+          </div>
+
+          <div class="settings-two-col">
+            <div class="menu-section">
+              <div class="section-head">
+                <span class="section-label" data-i18n="sectionMap">Mapa</span>
+              </div>
+              <div class="settings-group">
+                <label class="setting-row" id="toggle-territories-row" hidden>
+                  <span class="toggle-copy">
+                    <span class="toggle-title" data-i18n="optTerritoriesTitle">Incluir territórios</span>
+                    <span class="toggle-desc" data-i18n="optTerritoriesDesc">Groenlândia, Porto Rico, Hong Kong e mais 35</span>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-territories" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="setting-row">
+                  <span class="toggle-copy">
+                    <span class="toggle-title" data-i18n="optPinsTitle">Bolinhas nas ilhas</span>
+                    <span class="toggle-desc" data-i18n="optPinsDesc">Pra conseguir clicar em Mônaco, Tuvalu…</span>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-pins" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <div class="section-head">
+                <span class="section-label" data-i18n="sectionMatch">Partida</span>
+              </div>
+              <div class="settings-group">
+                <label class="setting-row">
+                  <span class="toggle-copy">
+                    <span class="toggle-title" data-i18n="optTimerTitle">Cronômetro</span>
+                    <span class="toggle-desc" data-i18n="optTimerDesc">Conta o tempo da partida</span>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-timer" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="setting-row">
+                  <span class="toggle-copy">
+                    <span class="toggle-title" data-i18n="optSoundTitle">Som</span>
+                    <span class="toggle-desc" data-i18n="optSoundDesc">Um bipe no acerto e no erro</span>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-sound" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-section" id="menu-section-helps">
+            <div class="section-head">
+              <span class="section-label" data-i18n="sectionHelps">Ajudas</span>
+            </div>
+            <div class="settings-group">
+              <label class="setting-row" id="toggle-wrong-name-card">
+                <span class="toggle-copy">
+                  <span class="toggle-title" data-i18n="optWrongNameTitle">Dizer onde errei</span>
+                  <span class="toggle-desc" data-i18n="optWrongNameDesc">Mostra o nome do país que você clicou</span>
+                </span>
+                <input type="checkbox" class="switch-input" id="opt-wrong-name" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="setting-row" id="toggle-hover-card">
+                <span class="toggle-copy">
+                  <span class="toggle-title" data-i18n="optHoverTitle">Nome no mouse</span>
+                  <span class="toggle-desc" data-i18n="optHoverDesc">Mostra o nome do país ao passar o cursor</span>
+                </span>
+                <input type="checkbox" class="switch-input" id="opt-hover-names" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button type="button" class="btn btn-subtle btn-lg" id="btn-back-modes-footer" data-i18n="backFooter">
+            ← Voltar
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-start-main" id="btn-start-quiz">
+            Começar (197)
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="corner-changelog-btn" id="btn-open-changelog">
+        <span class="version-pill" id="app-version-pill">v1.2.0</span>
+        <span data-i18n="changelogLabel">Changelog</span>
+      </button>
+    </div>
+
+    <div class="hud-top">
+      <header class="hud-panel hud-top-left" aria-label="Placar do quiz" data-i18n-aria="scoreAria">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="brand-title">Planisfero</h2>
+            <p class="brand-sub" id="scope-subtitle">Bandeiras • Planeta inteiro (197)</p>
+          </div>
+        </div>
+
+        <div class="score-hero" id="score-hero">
+          <div class="score-main">
+            <span class="score-label" data-i18n="scoreCorrectLabel">Acertos</span>
+            <div class="score-value-wrap">
+              <span class="score-value" id="score-correct">0</span>
+              <span class="score-total" id="score-total">/ 197</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill-correct" id="progress-correct"></div>
+            <div class="progress-fill-missed" id="progress-missed"></div>
+          </div>
+          <div class="score-meta">
+            <span class="meta-item" title="Faltam" data-i18n-title="metaRemainingLabel">
+              <span data-i18n="metaRemainingLabel">Faltam</span> <strong id="stat-remaining">197</strong>
+            </span>
+            <span class="meta-dot">•</span>
+            <span class="meta-item" title="Acertos seguidos" data-i18n-title="metaStreakTitle">
+              <span data-i18n="metaStreakLabel">Seguidos</span> <strong id="stat-streak">0</strong>
+            </span>
+            <span class="meta-dot">•</span>
+            <span class="meta-item" title="Precisão" data-i18n-title="metaAccuracyTitle">
+              <strong id="stat-accuracy">100%</strong>
+            </span>
+            <span class="meta-dot" id="timer-sep" hidden>•</span>
+            <span class="meta-item" id="stat-timer-wrap" title="Tempo decorrido" data-i18n-title="metaTimerTitle" hidden>
+              <strong id="stat-timer">00:00</strong>
+            </span>
+          </div>
+          <div class="score-record" id="score-record" hidden>
+            <svg class="score-record-icon" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span data-i18n="scoreRecordLabel">Recorde</span>
+            <strong id="stat-record">0/0 • 0%</strong>
+          </div>
+        </div>
+
+        <div class="explore-search-panel" id="explore-search-panel" hidden>
+          <div class="explore-search-box">
+            <svg class="explore-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="explore-search-input"
+              class="explore-search-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search country or capital…"
+              data-i18n-placeholder="exploreSearchPlaceholder"
+              aria-label="Search country or capital on the map"
+              data-i18n-aria="exploreSearchAria"
+            />
+          </div>
+          <div class="explore-search-results" id="explore-search-results" role="listbox" hidden></div>
+        </div>
+      </header>
+
+      <div class="hud-panel hud-top-center">
+        <section id="flag-card" aria-label="Desafio atual" data-i18n-aria="challengeAria">
+          <div class="flag-card-inner" id="prompt-card-inner">
+            <div class="flag-frame flag-zoomable" id="flag-frame" role="button" tabindex="0" title="Ampliar bandeira" data-i18n-title="flagZoomTitle" data-i18n-aria="flagZoomTitle">
+              <img id="flag-img" src="" alt="Bandeira para identificar no mapa" data-i18n-alt="flagImgAlt" draggable="false" />
+            </div>
+
+            <div class="flag-info">
+              <div class="prompt-text-box" id="prompt-text-box" hidden>
+                <span class="prompt-kicker" id="prompt-kicker">CAPITAL</span>
+                <div class="prompt-target-text" id="prompt-target-text">Tóquio</div>
+              </div>
+
+              <div class="flag-prompt-row">
+                <span class="flag-prompt" id="flag-prompt">Clique no país desta bandeira</span>
+                <div class="attempts-dots" id="attempts-dots" aria-label="Tentativas restantes" data-i18n-aria="attemptsAria"></div>
+              </div>
+              <div class="flag-hints-stack" id="flag-hint-line" hidden></div>
+              <div class="flag-actions" id="flag-actions">
+                <button type="button" class="btn btn-subtle" id="btn-skip" title="Deixar pra depois (tecla P)" data-i18n="btnSkip" data-i18n-title="btnSkipTitle">
+                  Pular
+                </button>
+                <button type="button" class="btn btn-subtle" id="btn-reveal" title="Mostrar no mapa" data-i18n="btnReveal" data-i18n-title="btnRevealTitle" hidden>
+                  Revelar
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-next" data-i18n="btnNext" hidden>
+                  Próxima →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="summary-banner" id="summary-banner" hidden>
+          <span class="summary-banner-text" data-i18n="gameOverText">Fim de partida</span>
+          <button type="button" class="btn btn-primary" id="btn-show-summary" data-i18n="btnShowSummary">Ver resultado</button>
+        </div>
+
+        <section id="explore-card" aria-label="Selected country details" data-i18n-aria="exploreCardAria" hidden>
+          <div class="explore-empty-banner" id="explore-empty">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span data-i18n="exploreEmptyHint">Click any country or island to inspect</span>
+          </div>
+
+          <div class="flag-card-inner explore-card-inner" id="explore-details" hidden>
+            <div class="flag-frame flag-zoomable" id="explore-flag-frame" role="button" tabindex="0" title="Ampliar bandeira" data-i18n-title="flagZoomTitle" data-i18n-aria="flagZoomTitle">
+              <img id="explore-flag-img" src="" alt="Flag of the selected country" data-i18n-alt="exploreFlagAlt" draggable="false" />
+            </div>
+
+            <div class="explore-info">
+              <div class="explore-head-row">
+                <span class="prompt-kicker" id="explore-kicker">COUNTRY</span>
+                <div class="explore-card-actions">
+                  <button type="button" class="btn btn-subtle explore-center-btn" id="btn-explore-center" title="Center on map" data-i18n="exploreCenterBtn" data-i18n-title="exploreCenterTitle">
+                    Center
+                  </button>
+                  <button type="button" class="icon-btn explore-close-btn" id="btn-explore-close" title="Close card" aria-label="Close card" data-i18n-title="exploreCloseAria" data-i18n-aria="exploreCloseAria">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="prompt-target-text explore-country-name" id="explore-name">Brazil</div>
+
+              <div class="explore-meta-row">
+                <span class="explore-meta-chip">
+                  <span class="explore-meta-label" data-i18n="exploreCapitalLabel">Capital</span>
+                  <strong id="explore-capital">Brasília</strong>
+                </span>
+                <span class="explore-meta-chip">
+                  <span class="explore-meta-label" data-i18n="exploreRegionLabel">Region</span>
+                  <strong id="explore-region">South America</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="hud-panel hud-top-right" aria-label="Opções do jogo" data-i18n-aria="optionsAria">
+        <div class="toolbar">
+          <button type="button" class="btn btn-subtle toolbar-menu-btn" id="btn-open-menu" title="Menu (Esc)" data-i18n-title="btnMenuTitle">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <line x1="1" y1="14" x2="7" y2="14" />
+              <line x1="9" y1="8" x2="15" y2="8" />
+              <line x1="17" y1="16" x2="23" y2="16" />
+            </svg>
+            <span data-i18n="btnMenu">Menu</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-hover-names" aria-pressed="false" title="Nome no mouse" aria-label="Mostrar nome do país ao passar o mouse" data-i18n-title="optHoverTitle" data-i18n-aria="btnHoverAria">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-pins" aria-pressed="true" title="Bolinhas nas ilhas" aria-label="Mostrar marcadores de países pequenos e ilhas" data-i18n-title="optPinsTitle" data-i18n-aria="btnPinsAria">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" title="Som" aria-label="Ativar ou desativar sons" data-i18n-title="optSoundTitle" data-i18n-aria="btnSoundAria">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-restart" title="Recomeçar" aria-label="Reiniciar quiz" data-i18n-title="btnRestartTitle" data-i18n-aria="btnRestartAria">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="hud hud-bottom-left" aria-label="Zoom rápido por região" data-i18n-aria="regionZoomAria">
+      <div class="region-pills" id="region-pills">
+        <button type="button" class="pill active" data-region="world" data-i18n="pillWorld">Mundo</button>
+        <button type="button" class="pill" data-region="americas" data-i18n="pillAmericas">Américas</button>
+        <button type="button" class="pill" data-region="caribbean" data-i18n="pillCaribbean">Caribe</button>
+        <button type="button" class="pill" data-region="europe" data-i18n="pillEurope">Europa</button>
+        <button type="button" class="pill" data-region="africa" data-i18n="pillAfrica">África</button>
+        <button type="button" class="pill" data-region="asia" data-i18n="pillAsia">Ásia</button>
+        <button type="button" class="pill" data-region="oceania" data-i18n="pillOceania">Oceania</button>
+      </div>
+    </nav>
+
+    <div class="hud hud-bottom-right" aria-label="Controles do mapa" data-i18n-aria="mapControlsAria">
+      <div class="legend-chip">
+        <span class="legend-dot legend-correct"></span><span data-i18n="legendCorrect">Acertou</span>
+        <span class="legend-dot legend-missed"></span><span data-i18n="legendMissed">Revelado</span>
+      </div>
+      <div class="zoom-controls">
+        <button type="button" class="icon-btn projection-toggle-btn" id="btn-globe" aria-pressed="false" title="Mapa 2D (G)" aria-label="Alternar entre globo 3D e mapa plano 2D" data-i18n-title="btnFlatTitle" data-i18n-aria="btnGlobeAria">
+          <svg id="icon-proj-2d" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          <svg id="icon-proj-3d" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="9.5" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+            <line x1="2.5" y1="12" x2="21.5" y2="12" />
+            <path d="M4.2 7.5h15.6" />
+            <path d="M4.2 16.5h15.6" />
+          </svg>
+          <span class="projection-toggle-label" id="label-proj-mode">2D</span>
+        </button>
+        <span class="zoom-divider" aria-hidden="true"></span>
+        <button type="button" class="icon-btn" id="btn-zoom-in" title="Aproximar (+)" aria-label="Aproximar mapa" data-i18n-title="btnZoomInTitle" data-i18n-aria="btnZoomInAria">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-zoom-out" title="Afastar (-)" aria-label="Afastar mapa" data-i18n-title="btnZoomOutTitle" data-i18n-aria="btnZoomOutAria">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-zoom-reset" title="Mundo inteiro (0)" aria-label="Resetar visão do mapa" data-i18n-title="btnZoomResetTitle" data-i18n-aria="btnZoomResetAria">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6" />
+            <path d="M9 21H3v-6" />
+            <path d="M21 3l-7 7" />
+            <path d="M3 21l7-7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="finish-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="finish-title" tabindex="-1">
+        <div class="modal-badge" id="finish-badge">Fim</div>
+        <h2 class="modal-title" id="finish-title">Fim de partida</h2>
+        <p class="modal-subtitle" id="finish-subtitle"></p>
+
+        <div class="modal-stats" id="modal-stats">
+          <div class="modal-stat">
+            <span class="modal-stat-value" id="final-correct">0</span>
+            <span class="modal-stat-label" data-i18n="finishStatCorrect">Acertos</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value" id="final-accuracy">0%</span>
+            <span class="modal-stat-label" data-i18n="finishStatAccuracy">Precisão</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value" id="final-streak">0</span>
+            <span class="modal-stat-label" data-i18n="finishStatStreak">Maior sequência</span>
+          </div>
+          <div class="modal-stat" id="final-time-stat" hidden>
+            <span class="modal-stat-value" id="final-time">00:00</span>
+            <span class="modal-stat-label" data-i18n="finishStatTime">Tempo</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="btn-play-again" data-i18n="btnPlayAgain">Jogar de novo</button>
+          <button type="button" class="btn btn-subtle" id="btn-retry-missed" data-i18n="btnRetryMissed" hidden>Treinar os que errei</button>
+          <button type="button" class="btn btn-subtle" id="btn-finish-menu" data-i18n="btnMenu">Menu</button>
+          <button type="button" class="btn btn-subtle" id="btn-inspect-map" data-i18n="btnInspectMap">Ver mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="about-modal" hidden>
+      <div class="modal-card about-card" role="dialog" aria-modal="true" aria-labelledby="about-title" data-i18n-aria="aboutModalAria" tabindex="-1">
+        <div class="about-header">
+          <div>
+            <div class="about-title-row">
+              <h2 class="modal-title about-title" id="about-title" data-i18n="aboutTitle">Sobre &amp; Changelog</h2>
+              <span class="version-pill" id="about-version-badge">v1.2.0</span>
+            </div>
+            <p class="about-subtitle" data-i18n="aboutSub">Quiz de geografia no mapa-múndi, feito sem frameworks e 100% estático.</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-about" title="Fechar" aria-label="Fechar" data-i18n-title="aboutClose" data-i18n-aria="aboutClose">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="changelog-list" id="changelog-list"></div>
+
+        <div class="about-footer">
+          <p class="about-credits" data-i18n="aboutCredits">Mapa: Natural Earth 50m • Bandeiras em SVG local</p>
+          <div class="about-links">
+            <a
+              class="btn btn-subtle about-github-btn"
+              href="https://github.com/f0liboni/planisfero/blob/main/CHANGELOG.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              <span data-i18n="aboutFullChangelog">Changelog completo</span>
+            </a>
+            <button type="button" class="btn btn-primary" id="btn-close-about-footer" data-i18n="aboutClose">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flag-lightbox" id="flag-lightbox" role="dialog" aria-modal="true" aria-label="Bandeira ampliada" data-i18n-aria="flagLightboxAria" hidden>
+      <img id="flag-lightbox-img" src="" alt="" draggable="false" />
+    </div>
+  </div>
 </body>
 </html>
