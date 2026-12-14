@@ -4,7 +4,7 @@ Personal website, resume, and projects page for **Felipe Oliboni** — hosted on
 
 ## Overview
 
-Static site built with plain HTML, CSS, and JavaScript (no frameworks or build step), featuring a minimalist dark-only editorial layout and automatic location-based internationalization in **PT**, **EN**, and **IT** (with a manual language switcher).
+Static site built with plain HTML, CSS, and JavaScript (no frameworks or build step), featuring a dark-only "control plane" console look (Geist + Geist Mono) and automatic location-based internationalization in **PT**, **EN**, and **IT** (with a manual language switcher).
 
 ### Pages
 - **`index.html`** — Intro, numbered link directory, and at-a-glance overview.
@@ -17,7 +17,7 @@ Static site built with plain HTML, CSS, and JavaScript (no frameworks or build s
 ├── index.html      # Home page
 ├── resume.html     # Resume
 ├── projects.html   # Personal projects
-├── styles.css      # Editorial dark stylesheet (+ @media print)
+├── styles.css      # Dark console stylesheet (+ @media print)
 ├── app.js          # Utilities (toast notifications and copy email)
 ├── i18n.js         # PT / EN / IT translations and location-based language detection
 ├── og-image.png    # Open Graph card (1200×630)
