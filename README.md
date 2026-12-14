@@ -1,6 +1,6 @@
-# foliboni.dev
+# f0liboni.github.io
 
-Personal website, resume, and projects page for **Felipe Oliboni** — hosted on GitHub Pages at [foliboni.dev](https://foliboni.dev).
+Personal website, resume, and projects page for **Felipe Oliboni** — hosted on GitHub Pages at [f0liboni.github.io](https://f0liboni.github.io).
 
 ## Overview
 
@@ -21,7 +21,6 @@ Static site built with plain HTML, CSS, and JavaScript (no frameworks or build s
 ├── app.js          # Utilities (toast notifications and copy email)
 ├── i18n.js         # PT / EN / IT translations and location-based language detection
 ├── og-image.png    # Open Graph card (1200×630)
-└── CNAME           # Custom domain (foliboni.dev)
 ```
 
 ## Run Locally
@@ -36,10 +35,10 @@ Then open `http://localhost:8000` in your browser.
 
 ## Deployment
 
-Published automatically from `main` via GitHub Pages to [foliboni.dev](https://foliboni.dev).
+Published automatically from `main` via GitHub Pages to [f0liboni.github.io](https://f0liboni.github.io).
 
 ## Links
 
-- Website: [foliboni.dev](https://foliboni.dev)
+- Website: [f0liboni.github.io](https://f0liboni.github.io)
 - GitHub: [github.com/f0liboni](https://github.com/f0liboni)
 - LinkedIn: [linkedin.com/in/felipeoliboni](https://linkedin.com/in/felipeoliboni)
