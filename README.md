@@ -8,7 +8,7 @@ Static site built with plain HTML, CSS, and JavaScript (no frameworks or build s
 
 ### Pages
 - **`index.html`** — Intro, numbered link directory, and at-a-glance overview.
-- **`resume.html`** — Full resume covering experience, education, skills, and certifications, with dedicated print styles (`@media print`).
+- **`resume.html`** — Full resume: experience, grouped skills, certifications and courses, education, and selected projects, with print styles tuned to a two-page A4 PDF (`@media print`).
 - **`projects.html`** — Personal projects (*Planisfero*, *Omipods*, *Omarchy Media Strip*, and *On-Premise Lab / Homelab*).
 
 ### Structure
